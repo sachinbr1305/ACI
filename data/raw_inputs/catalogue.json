@@ -1,0 +1,148 @@
+{
+  "catalogue_version": "2026.1",
+  "modules": [
+    {
+      "module_id": "MOD-KAFKA-101",
+      "title": "Kafka Dead Letter Queue Patterns & Poison Pill Recovery",
+      "track_tags": ["onboarding", "promotion"],
+      "target_skills": ["kafka_dlq_patterns"],
+      "duration_hours": 4.0,
+      "prerequisites": [],
+      "rubric_id": "RUB-KAFKA-101",
+      "delivery_mode": "hands-on-lab",
+      "description": "Master Kafka DLQ architecture, poison-pill message identification, and replay procedures for distributed payment systems. Hands-on lab covers dead-letter queue configuration, error tracing, and production recovery workflows."
+    },
+    {
+      "module_id": "MOD-KAFKA-201",
+      "title": "Payment Idempotency & Kafka Transaction Semantics",
+      "track_tags": ["onboarding", "promotion"],
+      "target_skills": ["payment_idempotency"],
+      "duration_hours": 5.0,
+      "prerequisites": ["MOD-KAFKA-101"],
+      "rubric_id": "RUB-KAFKA-201",
+      "delivery_mode": "workshop",
+      "description": "Design idempotent payment processing with Kafka exactly-once semantics and distributed transaction patterns. Workshop covers duplicate detection, settlement integrity, and financial reconciliation edge cases."
+    },
+    {
+      "module_id": "MOD-OTEL-101",
+      "title": "OpenTelemetry Distributed Tracing for Microservices",
+      "track_tags": ["onboarding", "promotion"],
+      "target_skills": ["distributed_tracing"],
+      "duration_hours": 4.0,
+      "prerequisites": [],
+      "rubric_id": "RUB-OTEL-101",
+      "delivery_mode": "hands-on-lab",
+      "description": "Implement OpenTelemetry instrumentation across service boundaries for latency analysis and cross-service debugging. Hands-on lab includes trace collection, span correlation, and performance bottleneck identification."
+    },
+    {
+      "module_id": "MOD-OPS-UNSAID-101",
+      "title": "Legacy Jenkins Operations & Finance Ops Reconciliation",
+      "track_tags": ["onboarding"],
+      "target_skills": ["legacy_jenkins_ops", "finance_ops_reconciliation"],
+      "duration_hours": 3.0,
+      "prerequisites": [],
+      "rubric_id": "RUB-OPS-UNSAID-101",
+      "delivery_mode": "shadowing",
+      "description": "Undocumented Jenkins rollback quirks, lock file management, and Tuesday settlement CSV reconciliation procedures. Shadowing covers pay_deploy.lock behavior, UAT rollback sequences, and Finance Ops digest column ordering."
+    },
+    {
+      "module_id": "MOD-RFC-101",
+      "title": "RFC Architecture Governance & Design Review Framework",
+      "track_tags": ["promotion", "poc_shift"],
+      "target_skills": ["rfc_architecture_governance"],
+      "duration_hours": 5.0,
+      "prerequisites": [],
+      "rubric_id": "RUB-RFC-101",
+      "delivery_mode": "workshop",
+      "description": "Lead architectural decision-making through structured RFC reviews, stakeholder alignment, and design governance. Workshop covers cross-team RFC submission, approval workflows, and architecture evolution frameworks."
+    },
+    {
+      "module_id": "MOD-FINOPS-201",
+      "title": "Cloud FinOps Modeling & Cost Governance for Data Platforms",
+      "track_tags": ["promotion", "poc_shift"],
+      "target_skills": ["cloud_finops_modeling"],
+      "duration_hours": 4.0,
+      "prerequisites": ["MOD-RFC-101"],
+      "rubric_id": "RUB-FINOPS-201",
+      "delivery_mode": "workshop",
+      "description": "Model AWS S3 and Databricks cluster costs, implement chargeback governance, and optimize resource allocation for medallion architectures. Workshop includes cost tagging, budget forecasting, and FinOps KPI dashboards."
+    },
+    {
+      "module_id": "MOD-INC-101",
+      "title": "SEV1 Incident Command & Post-Mortem Facilitation",
+      "track_tags": ["promotion"],
+      "target_skills": ["sev1_incident_command"],
+      "duration_hours": 5.0,
+      "prerequisites": [],
+      "rubric_id": "RUB-INC-101",
+      "delivery_mode": "workshop",
+      "description": "Take incident command for critical payment outages, coordinate runbook execution, and drive blameless post-mortem analysis. Workshop covers war room communication, timeline reconstruction, and action item tracking."
+    },
+    {
+      "module_id": "MOD-ALIGN-201",
+      "title": "Cross-Team Alignment & PoC Stakeholder Management",
+      "track_tags": ["promotion", "poc_shift"],
+      "target_skills": ["cross_team_alignment"],
+      "duration_hours": 4.0,
+      "prerequisites": ["MOD-RFC-101"],
+      "rubric_id": "RUB-ALIGN-201",
+      "delivery_mode": "shadowing",
+      "description": "Manage PoC stakeholder expectations, coordinate handoffs between Data Platform and Analytics teams, and facilitate design reviews. Shadowing covers stakeholder meeting cadence, demo preparation, and interim delivery planning."
+    },
+    {
+      "module_id": "MOD-PY-101",
+      "title": "Python Fundamentals for Data Engineers",
+      "track_tags": ["onboarding"],
+      "target_skills": ["python"],
+      "duration_hours": 4.0,
+      "prerequisites": [],
+      "rubric_id": "RUB-PY-101",
+      "delivery_mode": "self-paced",
+      "description": "Master Python 3.9+ syntax, pandas DataFrames, and debugging techniques for data pipeline development. Self-paced covers type hints, error handling, and performance profiling with cProfile."
+    },
+    {
+      "module_id": "MOD-AWS-101",
+      "title": "AWS S3 IAM Security & Least-Privilege Role Boundaries",
+      "track_tags": ["onboarding", "promotion"],
+      "target_skills": ["aws_s3_iam_security"],
+      "duration_hours": 4.0,
+      "prerequisites": [],
+      "rubric_id": "RUB-AWS-101",
+      "delivery_mode": "hands-on-lab",
+      "description": "Design S3 bucket policies, IAM role boundaries, and cross-account access for data lakehouse workloads. Hands-on lab covers least-privilege principle, session tokens, and audit logging configuration."
+    },
+    {
+      "module_id": "MOD-SPARK-101",
+      "title": "PySpark on Databricks & Cluster Optimization",
+      "track_tags": ["onboarding", "promotion"],
+      "target_skills": ["pyspark_databricks"],
+      "duration_hours": 6.0,
+      "prerequisites": ["MOD-PY-101"],
+      "rubric_id": "RUB-SPARK-101",
+      "delivery_mode": "hands-on-lab",
+      "description": "Build scalable PySpark jobs on Databricks with partitioning strategies and adaptive query execution tuning. Hands-on lab covers shuffle optimization, broadcast join patterns, and Spark UI profiling."
+    },
+    {
+      "module_id": "MOD-DELTA-201",
+      "title": "Delta Lake Medallion Architecture (Bronze-Silver-Gold)",
+      "track_tags": ["promotion", "poc_shift"],
+      "target_skills": ["delta_lake_medallion"],
+      "duration_hours": 5.0,
+      "prerequisites": ["MOD-SPARK-101", "MOD-AWS-101"],
+      "rubric_id": "RUB-DELTA-201",
+      "delivery_mode": "hands-on-lab",
+      "description": "Design Bronze-Silver-Gold medallion data models, implement Delta Lake table governance, and ensure ACID compliance for multi-team access. Hands-on lab covers schema evolution, time-travel queries, and Z-order optimization."
+    },
+    {
+      "module_id": "MOD-RAG-301",
+      "title": "Vector RAG Evaluation & Groundedness Assessment (LLM Ops)",
+      "track_tags": ["poc_shift"],
+      "target_skills": ["vector_rag_eval"],
+      "duration_hours": 6.0,
+      "prerequisites": ["MOD-DELTA-201"],
+      "rubric_id": "RUB-RAG-301",
+      "delivery_mode": "workshop",
+      "description": "Evaluate retrieval-augmented generation systems for citation accuracy, hallucination detection, and groundedness thresholds. Workshop covers embeddings evaluation, RAG metric frameworks, and customer demo readiness criteria."
+    }
+  ]
+}

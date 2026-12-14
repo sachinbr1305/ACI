@@ -1,0 +1,37 @@
+{
+  "course": "Architecting AI Systems (BITS Pilani WILP)",
+  "assignment": "Assignment I — EC1 (Weightage: 10%)",
+  "title": "End-to-End Data & Feature Pipeline for an AI-Enabled L&D Competency, Onboarding & Career Progression System",
+  "submission_date": "2026",
+  "team_name": "Team L&D-Arch",
+  "members": [
+    {
+      "name": "[Member 1 Name]",
+      "bits_id": "[2025XX00001]",
+      "role": "Lead Architect & CONOPS Owner",
+      "gates_owned": ["Gate A", "Gate F"],
+      "modules_owned": ["CONOPS", "System Boundaries", "Integration & Final Review"]
+    },
+    {
+      "name": "[Member 2 Name]",
+      "bits_id": "[2025XX00002]",
+      "role": "Data Pipeline & Governance Owner",
+      "gates_owned": ["Gate B", "Gate C"],
+      "modules_owned": ["01_ingestion", "02_quality_gates", "DPDP & RBAC"]
+    },
+    {
+      "name": "[Member 3 Name]",
+      "bits_id": "[2025XX00003]",
+      "role": "Feature Store & ML Safeguards Owner",
+      "gates_owned": ["Gate D"],
+      "modules_owned": ["03_features", "PIT Leakage Guard", "Fairness Parity"]
+    },
+    {
+      "name": "[Member 4 Name]",
+      "bits_id": "[2025XX00004]",
+      "role": "Plan Engine, Orchestration & Demo Owner",
+      "gates_owned": ["Gate E"],
+      "modules_owned": ["04_plan_engine", "05_orchestration", "Demo Walkthrough"]
+    }
+  ]
+}

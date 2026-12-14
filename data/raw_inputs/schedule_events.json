@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "event_id": "EVT-SCH-001",
+      "employee_id": "EMP-1001",
+      "event_type": "release_crunch",
+      "event_ts": "2026-04-13T08:00:00Z",
+      "affected_weeks": [2, 3],
+      "new_available_hours": 1.5,
+      "reason": "Q2 Payments Gateway v4.2 release crunch — payment processing critical path; infrastructure deployment and rollback procedure testing required; on-call participation for 48-hour monitoring window post-deployment."
+    },
+    {
+      "event_id": "EVT-SCH-002",
+      "employee_id": "EMP-1002",
+      "event_type": "audit_and_travel",
+      "event_ts": "2026-04-13T08:05:00Z",
+      "affected_weeks": [2, 3],
+      "new_available_hours": 1.5,
+      "reason": "SOC2 compliance audit + client architecture review travel — external auditor evidence gathering (2 days on-site), customer technical review meeting (3 days travel to Mumbai office); documentation collection and remote Q&A still required."
+    },
+    {
+      "event_id": "EVT-SCH-003",
+      "employee_id": "EMP-1003",
+      "event_type": "poc_deadline_crunch",
+      "event_ts": "2026-04-13T08:10:00Z",
+      "affected_weeks": [2, 3],
+      "new_available_hours": 1.5,
+      "reason": "Unplanned legacy Java billing P1 hotfix + PoC interim stakeholder demo prep — critical payment ledger reconciliation bug (SEV1); concurrent PoC Week 6 interim milestone demo featuring Bronze-Silver-Gold medallion data freshness and AWS IAM access patterns."
+    }
+  ]
+}

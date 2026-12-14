@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Architecture &amp; Pipeline Report — AI-Enabled L&amp;D Competency System</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    color: #0f172a;
+    font-size: 9.6pt;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .cover {
+    border: 2px solid #1e3a8a;
+    border-top: 8px solid #2563eb;
+    border-radius: 10px;
+    padding: 24px 26px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    margin-bottom: 18px;
+  }
+  .cover .kicker { font-size: 9pt; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.08em; }
+  .cover h1 { margin: 8px 0 10px; font-size: 19pt; line-height: 1.2; color: #0f172a; }
+  .cover .meta { font-size: 9.5pt; color: #334155; margin-bottom: 14px; }
+  h2 {
+    font-size: 13pt;
+    color: #1e3a8a;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 4px;
+    margin: 18px 0 8px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 10.6pt; color: #0f172a; margin: 12px 0 5px; page-break-after: avoid; }
+  h4 { font-size: 9.8pt; color: #1e40af; margin: 10px 0 4px; page-break-after: avoid; }
+  p { margin: 0 0 7px; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 12px;
+    font-size: 8.4pt;
+    page-break-inside: auto;
+  }
+  tr { page-break-inside: avoid; }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+  .mono { font-family: Consolas, "Cascadia Code", monospace; font-size: 8.1pt; }
+  .small { font-size: 7.9pt; color: #334155; }
+  .callout {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+    padding: 9px 11px;
+    margin: 8px 0 11px;
+    page-break-inside: avoid;
+  }
+  .callout-warn { border-left-color: #dc2626; background: #fef2f2; border-color: #fecaca; }
+  .callout-ok { border-left-color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+  .tag {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e0ebff;
+    color: #1e40af;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="kicker">Architecting AI Systems (BITS Pilani WILP) &middot; Assignment I — EC1 (Weightage: 10%)</div>
+  <h1>End-to-End Data &amp; Feature Pipeline for an AI-Enabled L&amp;D Competency, Onboarding &amp; Career Progression System</h1>
+  <div class="meta">
+    <strong>Architecture &amp; Pipeline Report</strong> &middot; Executable Prototype + Governance Specification<br/>
+    Client: Enterprise L&amp;D &amp; Talent Platform Team &middot; Pipeline Version: <span class="mono">1.0.0</span> &middot; Verified Run ID: <span class="mono">RUN-20260406-E2E</span>
+  </div>
+  <table>
+    <thead><tr><th>Team Member</th><th>BITS ID</th><th>Primary Ownership</th><th>Decision Gates</th><th>Deliverable Scope</th></tr></thead>
+    <tbody><tr><td><strong>[Member 1 Name]</strong></td><td class='mono'>[2025XX00001]</td><td>Lead Architect &amp; CONOPS Owner</td><td>Gate A, Gate F</td><td>CONOPS, System Boundaries, Integration &amp; Final Review</td></tr><tr><td><strong>[Member 2 Name]</strong></td><td class='mono'>[2025XX00002]</td><td>Data Pipeline &amp; Governance Owner</td><td>Gate B, Gate C</td><td>01_ingestion, 02_quality_gates, DPDP &amp; RBAC</td></tr><tr><td><strong>[Member 3 Name]</strong></td><td class='mono'>[2025XX00003]</td><td>Feature Store &amp; ML Safeguards Owner</td><td>Gate D</td><td>03_features, PIT Leakage Guard, Fairness Parity</td></tr><tr><td><strong>[Member 4 Name]</strong></td><td class='mono'>[2025XX00004]</td><td>Plan Engine, Orchestration &amp; Demo Owner</td><td>Gate E</td><td>04_plan_engine, 05_orchestration, Demo Walkthrough</td></tr></tbody>
+  </table>
+  <p class="small"><em>Note on authorship:</em> Every architectural decision, tool trade-off, quality threshold, and debugging fix in this project was made and verified by our team across six structured review gates (documented in Appendices A &amp; B). AI tools assisted selectively with boilerplate scaffolding and synthetic fixture drafting.</p>
+</div>
+
+<div class="callout callout-ok">
+  <strong>Executive Summary &amp; Verified Prototype Highlights:</strong> We designed and built a working, zero-credential, five-stage local prototype covering all three employee transitions (New-Hire Onboarding, Internal Promotion, and Work-Stack/PoC Shifts). On our six-case synthetic dataset, Stage 2 cleanly promotes five valid records to Silver while quarantining Case 4 (<span class="mono">EMP-9999</span>) on six blocking rules with 100% Aadhaar/PAN/phone/Gmail masking. Stage 3 computes 11 features through one shared Python module (<span class="mono">03_features/transforms.py</span>), proving <strong>0.0 offline-vs-online skew</strong>, hard Point-in-Time leakage rejection, and <strong>1.000 fairness parity</strong> for rotational night-shift and approved medical-leave employees. Stage 4 builds prerequisite-ordered plans via Kahn's topological sort with attached SME rubrics, recalculates all three disrupted timelines (6.0h &rarr; 1.5h/week crunch) in <strong>&lt;2 ms</strong> without breaking prerequisites, and passes <strong>8/8 automated unit tests</strong>.
+</div>
+
+<h3>Rubric Coverage Map</h3>
+<table>
+  <thead><tr><th>Rubric Component</th><th>Weight</th><th>Where Covered in Report</th><th>Runnable Proof in Prototype</th></tr></thead>
+  <tbody>
+    <tr><td>Problem Formulation &amp; CONOPS</td><td>15%</td><td>Section 1 (Personas, 3 Journeys, HITL, Metrics)</td><td><span class="mono">team_config.json</span>, Guardrails in <span class="mono">04_plan_engine/planner.py</span></td></tr>
+    <tr><td>Data Pipeline &amp; Quality Gates</td><td>30%</td><td>Sections 2 &amp; 3 (5 Layers, Reconciliation, Quarantine, DPDP/RBAC)</td><td><span class="mono">01_ingestion/</span>, <span class="mono">02_quality_gates/</span>, <span class="mono">data/quarantine/</span>, <span class="mono">test_01</span>, <span class="mono">test_02</span></td></tr>
+    <tr><td>Feature Store &amp; Skew/Leakage</td><td>20%</td><td>Section 4 (11 Features, Shared Transform, PIT Guard, Fairness)</td><td><span class="mono">03_features/</span>, <span class="mono">outputs/fairness_parity_report.json</span>, <span class="mono">test_03</span>, <span class="mono">test_04</span></td></tr>
+    <tr><td>Plan, Evaluation &amp; Schedule Engine</td><td>20%</td><td>Section 5 (Kahn DAG, Rubrics, Live Crunch Recalc &amp; Diffs)</td><td><span class="mono">04_plan_engine/</span>, <span class="mono">outputs/timeline_diffs.json</span>, <span class="mono">test_05</span>&ndash;<span class="mono">test_07</span></td></tr>
+    <tr><td>Versioning, Orchestration &amp; Demo</td><td>15%</td><td>Section 6 &amp; Appendices (SHA-256 Lineage, Drift, GUI/CLI, Logs)</td><td><span class="mono">05_orchestration/</span>, <span class="mono">run_app.py</span>, <span class="mono">ui/</span>, <span class="mono">test_08</span>, Demo Video</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 1 -->
+<h2>1. Concept of Operations (CONOPS) &amp; Problem Framing <span class="tag">Human Decision · Gate A</span></h2>
+<p>Static enterprise training catalogues break down the moment an engineer faces real team expectations: undocumented deployment locks in Week 1, a promotion bar that suddenly emphasizes multi-team architecture RFCs and FinOps, or a 6-week Databricks/RAG Proof of Concept (PoC) staffed by a Java engineer. Our CONOPS frames learning as a governed, feedback-driven decision pipeline tailored to three concrete employee transitions.</p>
+
+<h3>1.1 Employee Journeys &amp; User Personas</h3>
+<table>
+  <thead><tr><th>Journey / Persona</th><th>Primary Inputs</th><th>AI System Role (Draft/Recommend)</th><th>Human Decision Point (Approve/Own)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Journey 1: New-Hire Onboarding</strong><br/>(Case 1: Ananya Deshmukh)</td><td>Resume, interview positives &amp; gaps, JD-BE-SR v2.3, Week-1 unsaid notes, KT doc</td><td>Reconciles Week-1 quirks against JD; sequences Kafka/OTel/Ops labs; drafts rubrics</td><td>Hiring Manager approves plan &amp; signs off Week-1 quirks; SME assesses Kafka DLQ lab</td></tr>
+    <tr><td><strong>Journey 2: Internal Promotion</strong><br/>(Case 2: Rohan Kulkarni)</td><td>Current JD-BE-MID vs Target JD-STAFF-ENG v3.0, 3 appraisals, 360/mentor feedback</td><td>Quantifies L4&rarr;L6 readiness gap (RFC, FinOps, Sev-1 IC); builds sequenced prep roadmap</td><td>Reporting Manager &amp; Promotion Committee own readiness verdict (never automated)</td></tr>
+    <tr><td><strong>Journey 3: Work-Stack / PoC Shift</strong><br/>(Case 3: Meera Nair)</td><td>Java/Oracle profile, PoC brief, Target JD-POC-LAKEHOUSE v1.2, kickoff transcript, 6-wk deadline</td><td>Computes stack delta (1.0), enforces Py &rarr; Spark &rarr; Delta &rarr; RAG order, monitors crunch risk</td><td>PoC Manager approves scope trade-offs if release crunch threatens Week-6 demo</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Four Core Personas &amp; Operational Boundaries:</strong> (1) <em>Employee</em> views their own plan, rationale, and timelines; (2) <em>Hiring / Reporting / PoC Manager</em> approves initial plans, signs off scope adjustments after schedule crunches, and views track-appropriate feedback; (3) <em>L&amp;D Partner</em> governs catalogue freshness, monitors drift and fairness parity, and resolves quarantined data without reading raw interview notes or leave medical reasons; (4) <em>SME Assessor</em> grades hands-on practical deliverables against objective rubric criteria with zero visibility into HR appraisals or calendars.</p>
+
+<div class="callout callout-warn">
+  <strong>Explicit "Must-Not-Do" Guardrails (Enforced in Code):</strong>
+  (1) The system <strong>never</strong> auto-approves a promotion or auto-fails a probation (<span class="mono">guardrails.auto_approve_promotion = False</span>, <span class="mono">auto_fail_probation = False</span>).
+  (2) Every generated plan starts in <span class="mono">PENDING_MANAGER_APPROVAL</span> and every rubric enforces <span class="mono">human_signoff_required = True</span>.
+  (3) No unconsented record or unmasked statutory PII (Aadhaar/PAN) may enter Silver, OLAP, or Feature Store layers.
+  (4) Drift triggers never silently rewrite JD mappings, scoring rules, or rubric pass bars; they create human-approved tickets.
+</div>
+
+<h3>1.2 Execution Run Modes &amp; Data-Source Map</h3>
+<table>
+  <thead><tr><th>Run Mode</th><th>Trigger / Cadence</th><th>Target Latency</th><th>Prototype Command / Path</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Batch</strong></td><td>Pre-joining cohort prep; quarterly promotion sweeps; nightly HRMS sync</td><td>&lt; 5 min / cohort</td><td><span class="mono">python -m 05_orchestration.pipeline --mode full</span></td></tr>
+    <tr><td><strong>On-Demand</strong></td><td>After Week-1 buddy check-in, promotion nomination, or PoC tagging</td><td>&lt; 2 sec / employee</td><td><span class="mono">python run_app.py --on-demand EMP-1001</span></td></tr>
+    <tr><td><strong>Event-Driven</strong></td><td>Release crunch, audit travel, P1 hotfix, or approved leave update</td><td>&lt; 500 ms (actual ~1 ms)</td><td><span class="mono">apply_schedule_change_event()</span> + Live GUI Simulator</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Data-Source Classification:</strong> <em>Structured</em> sources include versioned JDs (<span class="mono">jds.json</span>), skill ratings, training module DAG catalogue (<span class="mono">catalogue.json</span>), rubrics (<span class="mono">rubrics.json</span>), and HRMS shift/leave/capacity feeds (<span class="mono">schedules.json</span>, <span class="mono">schedule_events.json</span>). <em>Unstructured / Semi-structured</em> sources include resumes, interview notes, appraisal narratives, 360 comments, Week-1 unsaid notes, PoC briefs, and ad-hoc KT/transcript documents (<span class="mono">adhoc_docs/</span>).</p>
+
+<h3>1.3 Measurable Business, ML/AI &amp; Non-Functional Metrics</h3>
+<table>
+  <thead><tr><th>Metric Category</th><th>Metric Name</th><th>Target</th><th>Verified Prototype Result</th></tr></thead>
+  <tbody>
+    <tr><td>Business</td><td>Plan Relevance (modules traced to JD gap or proven Week-1/PoC delta)</td><td>&ge; 95% traceable</td><td><strong>100%</strong> (every module carries explicit provenance rationale)</td></tr>
+    <tr><td>Business</td><td>Post-Training Skill Lift (measured via SME practical rubric score)</td><td>&ge; 75%</td><td>13/13 active rubrics enforce weighted practical demos</td></tr>
+    <tr><td>ML / AI Quality</td><td>Training-Serving Feature Skew (<span class="mono">max|offline - online|</span>)</td><td>&lt; 1e-6 (zero skew)</td><td><strong>0.000000</strong> (one shared transform feeds both stores)</td></tr>
+    <tr><td>Fairness</td><td>Shift &amp; Leave Cohort Capacity Parity Ratio</td><td>&ge; 0.95 across cohorts</td><td><strong>1.000</strong> (night shift), <strong>1.000</strong> (medical leave), <strong>0.992</strong> (day)</td></tr>
+    <tr><td>NFR (Latency)</td><td>Event-Driven Schedule Recalculation Latency</td><td>&lt; 500 ms</td><td><strong>0.83 &ndash; 1.51 ms</strong> across all 3 disrupted cases</td></tr>
+    <tr><td>NFR (Audit)</td><td>End-to-End Lineage &amp; RBAC Access Auditability</td><td>100% hashed &amp; logged</td><td>SHA-256 manifest + SQLite <span class="mono">access_audit_log</span> + JSONL logs</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 2 -->
+<div class="page-break"></div>
+<h2>2. Data Ingestion &amp; Multi-Layer Storage Architecture <span class="tag">Human Decision · Gate B</span></h2>
+<p>To prevent raw HR uploads from leaking into analytics or corrupting active timelines, our pipeline separates storage into five distinct zones. Figure 1 summarizes how all four source categories travel from immutable Bronze landing through automated quality gates into Silver, OLAP, Vector, and OLTP stores.</p>
+
+
+    <svg viewBox="0 0 920 300" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <!-- Stage 1: Sources -->
+      <rect x="14" y="20" width="150" height="260" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="89" y="42" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Sources (4 Cats)</text>
+      <rect x="24" y="56" width="130" height="42" rx="5" fill="#fff" stroke="#93c5fd"/>
+      <text x="89" y="74" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="600" fill="#0f172a">Profiles &amp; JDs</text>
+      <text x="89" y="88" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.8" fill="#475569">Resume, 360, Wk-1, PoC</text>
+      <rect x="24" y="108" width="130" height="42" rx="5" fill="#fff" stroke="#93c5fd"/>
+      <text x="89" y="126" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="600" fill="#0f172a">Catalogue &amp; Rubrics</text>
+      <text x="89" y="140" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.8" fill="#475569">13 Modules, DAG, Rubrics</text>
+      <rect x="24" y="160" width="130" height="42" rx="5" fill="#fff" stroke="#93c5fd"/>
+      <text x="89" y="178" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="600" fill="#0f172a">HRMS &amp; Schedules</text>
+      <text x="89" y="192" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.8" fill="#475569">Shifts, Leave, Crunch Events</text>
+      <rect x="24" y="212" width="130" height="42" rx="5" fill="#fff" stroke="#93c5fd"/>
+      <text x="89" y="230" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="600" fill="#0f172a">Ad-Hoc Docs</text>
+      <text x="89" y="244" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.8" fill="#475569">KT Notes &amp; Transcripts</text>
+
+      <!-- Arrow 1->2 -->
+      <line x1="164" y1="135" x2="196" y2="135" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- Stage 2: Bronze + Quality Gates -->
+      <rect x="198" y="20" width="166" height="175" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+      <text x="281" y="42" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#065f46">2. Bronze &amp; Quality Gates</text>
+      <rect x="210" y="54" width="142" height="36" rx="5" fill="#fff" stroke="#6ee7b7"/>
+      <text x="281" y="70" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Bronze JSONL Landing</text>
+      <text x="281" y="83" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#475569">SHA-256 + Retry + Reconcile</text>
+      <rect x="210" y="100" width="142" height="82" rx="5" fill="#fff" stroke="#6ee7b7"/>
+      <text x="281" y="117" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Automated Gate Engine</text>
+      <text x="281" y="131" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#475569">&#8226; Pydantic Schema &amp; JD Ver.</text>
+      <text x="281" y="144" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#475569">&#8226; DPDP Consent &amp; PII Mask</text>
+      <text x="281" y="157" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#475569">&#8226; Feedback Conflict &gt;=2.5</text>
+      <text x="281" y="170" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#475569">&#8226; Missing Schedule Check</text>
+
+      <!-- Quarantine Box -->
+      <line x1="281" y1="195" x2="281" y2="222" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+      <rect x="198" y="224" width="166" height="56" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="281" y="244" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="700" fill="#991b1b">Quarantine &amp; Fallback</text>
+      <text x="281" y="259" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.5" fill="#7f1d1d">Case 4 (EMP-9999) Blocked</text>
+      <text x="281" y="271" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#7f1d1d">PII Masked; Excluded from KPIs</text>
+
+      <!-- Arrow 2->3 -->
+      <line x1="364" y1="110" x2="396" y2="110" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- Stage 3: Multi-Layer Storage + Feature Store -->
+      <rect x="398" y="20" width="194" height="260" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="495" y="42" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#4c1d95">3. Silver, Stores &amp; Features</text>
+      <rect x="410" y="54" width="170" height="40" rx="5" fill="#fff" stroke="#c4b5fd"/>
+      <text x="495" y="71" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Silver Cleansed + RBAC Views</text>
+      <text x="495" y="85" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.4" fill="#475569">5 Valid Profiles + Active Rubrics</text>
+
+      <rect x="410" y="102" width="170" height="48" rx="5" fill="#fff" stroke="#c4b5fd"/>
+      <text x="495" y="119" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Unified Feature Transform</text>
+      <text x="495" y="132" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.4" fill="#475569">0.0 Skew &middot; PIT Leakage Guard</text>
+      <text x="495" y="144" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.4" fill="#475569">Shift &amp; Leave Fairness Parity</text>
+
+      <rect x="410" y="158" width="81" height="50" rx="5" fill="#fff" stroke="#a78bfa"/>
+      <text x="450" y="177" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.3" font-weight="700" fill="#4c1d95">OLAP</text>
+      <text x="450" y="191" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">DuckDB</text>
+      <text x="450" y="202" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7.8" fill="#475569">Offline / KPI</text>
+
+      <rect x="499" y="158" width="81" height="50" rx="5" fill="#fff" stroke="#a78bfa"/>
+      <text x="539" y="177" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.3" font-weight="700" fill="#4c1d95">Online FS</text>
+      <text x="539" y="191" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">SQLite</text>
+      <text x="539" y="202" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7.8" fill="#475569">Low-Latency</text>
+
+      <rect x="410" y="216" width="170" height="52" rx="5" fill="#fff" stroke="#a78bfa"/>
+      <text x="495" y="235" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700" fill="#4c1d95">Vector / Doc Store (SQLite TF-IDF)</text>
+      <text x="495" y="249" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">33 Indexed JDs, Modules, Rubrics, KT</text>
+      <text x="495" y="261" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.0" fill="#475569">Deterministic Cosine Grounding</text>
+
+      <!-- Arrow 3->4 -->
+      <line x1="592" y1="135" x2="624" y2="135" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- Stage 4: Plan & Schedule Engine -->
+      <rect x="626" y="20" width="144" height="260" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="698" y="42" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#92400e">4. Plan &amp; Schedule</text>
+      <rect x="636" y="56" width="124" height="56" rx="5" fill="#fff" stroke="#fcd34d"/>
+      <text x="698" y="74" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">DAG Plan Engine</text>
+      <text x="698" y="88" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">Kahn Topological Sort</text>
+      <text x="698" y="101" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">+ Rubric &amp; SME Attach</text>
+
+      <rect x="636" y="124" width="124" height="62" rx="5" fill="#fff" stroke="#fcd34d"/>
+      <text x="698" y="142" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Event Recalculator</text>
+      <text x="698" y="156" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">6.0h -&gt; 1.5h/wk Crunch</text>
+      <text x="698" y="169" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">v1 -&gt; v2 Diff (~1 ms)</text>
+
+      <rect x="636" y="198" width="124" height="68" rx="5" fill="#fff" stroke="#fcd34d"/>
+      <text x="698" y="216" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700" fill="#92400e">OLTP Store</text>
+      <text x="698" y="230" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">Active Plans, Diffs</text>
+      <text x="698" y="243" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.3" fill="#475569">&amp; Access Audit Log</text>
+      <text x="698" y="256" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.0" fill="#b45309">Human Sign-Off Only</text>
+
+      <!-- Arrow 4->5 -->
+      <line x1="770" y1="135" x2="794" y2="135" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- Stage 5: Governance, Ops & Human Gate -->
+      <rect x="796" y="20" width="110" height="260" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="851" y="42" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11.2" font-weight="700" fill="#075985">5. Ops &amp; HITL</text>
+      <rect x="804" y="56" width="94" height="58" rx="5" fill="#fff" stroke="#7dd3fc"/>
+      <text x="851" y="75" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">SHA-256</text>
+      <text x="851" y="88" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" fill="#475569">Lineage &amp;</text>
+      <text x="851" y="100" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" fill="#475569">v2-&gt;v1 Rollback</text>
+
+      <rect x="804" y="126" width="94" height="58" rx="5" fill="#fff" stroke="#7dd3fc"/>
+      <text x="851" y="145" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.2" font-weight="600" fill="#0f172a">Drift Monitor</text>
+      <text x="851" y="158" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" fill="#475569">5 Triggers</text>
+      <text x="851" y="170" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" fill="#475569">JSONL Logs</text>
+
+      <rect x="804" y="196" width="94" height="70" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="851" y="216" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700" fill="#1e3a8a">Human Review</text>
+      <text x="851" y="231" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.1" fill="#1e40af">Manager / SME</text>
+      <text x="851" y="244" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.1" fill="#1e40af">Final Sign-Off</text>
+      <text x="851" y="257" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="7.8" fill="#1e40af">Interactive GUI</text>
+    </svg>
+    
+<p class="small" style="text-align:center;margin-top:4px;"><strong>Figure 1:</strong> End-to-end five-stage ingestion, multi-layer storage, unified feature store, plan/schedule engine, and human-in-the-loop architecture.</p>
+
+<h3>2.1 Multi-Layer Storage Specification &amp; Production Mapping</h3>
+<table>
+  <thead><tr><th>Layer</th><th>Prototype Implementation</th><th>Enterprise Production Swap</th><th>Role &amp; Data Stored</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Raw (Bronze)</strong></td><td>Immutable JSONL (<span class="mono">data/bronze/*.jsonl</span>)</td><td>AWS S3 / ADLS Gen2 Parquet/JSONL</td><td>Exact raw source payloads wrapped with <span class="mono">run_id</span>, <span class="mono">ingested_at</span>, and <span class="mono">payload_sha256</span>.</td></tr>
+    <tr><td><strong>Cleansed (Silver)</strong></td><td>Validated JSON (<span class="mono">data/silver/</span>)</td><td>Delta Lake / Apache Iceberg Silver</td><td>PII-scrubbed, consent-verified profiles, active rubrics, and reconciled unstructured deltas.</td></tr>
+    <tr><td><strong>Analytical (OLAP)</strong></td><td><strong>DuckDB</strong> (<span class="mono">ld_olap.duckdb</span>)</td><td>Snowflake / BigQuery / Databricks SQL</td><td>Offline training features, cohort fairness parity SQL queries, and plan slip analytics.</td></tr>
+    <tr><td><strong>Vector / Doc Store</strong></td><td><strong>SQLite TF-IDF Cosine</strong> (<span class="mono">ld_vector.db</span>)</td><td>pgvector / Qdrant / Azure AI Search</td><td>33 indexed JDs, training modules, active rubrics, KT notes, and PoC transcripts for grounded retrieval.</td></tr>
+    <tr><td><strong>Operational (OLTP)</strong></td><td><strong>SQLite</strong> (<span class="mono">ld_oltp.db</span>)</td><td>PostgreSQL</td><td>Low-latency active plans (v1/v2), versioned timeline diffs, rollback state, and RBAC access audit log.</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Why We Chose Lean Python + DuckDB + SQLite:</strong> At Gate B we evaluated three stacks: (1) Lean Python + DuckDB + SQLite + local TF-IDF Vector Store, (2) n8n low-code + external LLM webhooks, and (3) Databricks Community + Airflow. We chose Option 1 because it requires zero cloud credentials, avoids sending synthetic PII to external LLM APIs, executes end-to-end in under 4 seconds on any evaluator's laptop, stays well below the 8 MB submission cap, and maps 1-to-1 to enterprise cloud components without changing business logic.</p>
+
+<h3>2.2 Ingestion Reliability &amp; Unstructured Document Reconciliation</h3>
+<p>Stage 1 (<span class="mono">01_ingestion/ingest.py</span>) wraps every file/feed read in <span class="mono">load_with_retry()</span> with bounded backoff and structured JSONL audit logging. Semi-structured ad-hoc files (<span class="mono">kt_payments_legacy_jenkins.md</span> and <span class="mono">meeting_transcript_poc_kickoff.txt</span>) have header metadata (<span class="mono">doc_id</span>, <span class="mono">linked_jd</span>, <span class="mono">linked_employee</span>) parsed alongside file SHA-256 digests and indexed into the Vector Store.</p>
+<p><strong>Reconciling Week-1 "Unsaid" Notes &amp; PoC Briefs Against Formal JDs:</strong> Rather than overwriting the official HR Job Description, <span class="mono">reconcile_unstructured_against_jd()</span> compares extracted requirements from Week-1 notes, PoC briefs, and ad-hoc KT docs against <span class="mono">target_jd.required_skills</span>. Matches already present in the JD are tagged <span class="mono">reinforces_formal_jd</span> (e.g., Meera's Databricks Delta Lake and Vector RAG requirements from <span class="mono">DOC-MTG-002</span>). Requirements absent from the JD—specifically the undocumented <span class="mono">/var/lock/pay_deploy.lock</span> Jenkins rollback quirk and the informal Tuesday 11:00 AM Finance Ops settlement CSV digest from <span class="mono">DOC-KT-001</span>—are tagged <span class="mono">unsaid_delta_not_in_jd</span> with explicit provenance pointers. This injects <span class="mono">MOD-OPS-UNSAID-101</span> into Ananya's plan while raising a documentation-debt drift alert (<span class="mono">DRIFT-UNSAID-005</span>) for quarterly JD review.</p>
+
+<!-- SECTION 3 -->
+<h2>3. Data Profiling, Quality Gates, PII Scrubbing &amp; DPDP Governance <span class="tag">Human Decision · Gate C</span></h2>
+<p>Stage 2 (<span class="mono">02_quality_gates/</span>) enforces seven automated validation checks before any record enters Silver or OLAP. We intentionally adopted a strict <strong>BLOCK-and-Quarantine</strong> posture for structural, consent, conflict, and statutory PII violations so defective inputs can never silently distort feature distributions or L&amp;D KPIs.</p>
+
+<table>
+  <thead><tr><th>Quality Gate</th><th>Validation Logic (<span class="mono">validators.py</span> / <span class="mono">pii_scrubber.py</span>)</th><th>Policy</th><th>Fallback Action</th></tr></thead>
+  <tbody>
+    <tr><td>1. Schema &amp; Bounds</td><td>Pydantic v2 model checks mandatory fields, corporate email domain, experience &ge;0, skills in [0, 5]</td><td><strong>BLOCK</strong></td><td>Quarantine + notify HR Data Steward</td></tr>
+    <tr><td>2. DPDP Consent</td><td>Requires explicit <span class="mono">consent_dpdp_granted == True</span> with timestamp</td><td><strong>BLOCK</strong></td><td>Quarantine; processing halted immediately</td></tr>
+    <tr><td>3. JD Freshness</td><td>Target JD must exist, have <span class="mono">status == "active"</span>, and match current registry version</td><td><strong>BLOCK</strong></td><td>Quarantine + trigger <span class="mono">DRIFT-JD-001</span></td></tr>
+    <tr><td>4. Rubric Hygiene</td><td>Filters out deprecated rubrics (<span class="mono">RUB-OLD-001</span>) prior to Silver catalogue write</td><td>WARN</td><td>Exclude deprecated rubric; log warning</td></tr>
+    <tr><td>5. Feedback Conflict</td><td>Flags interviewer panel or 360 same-competency rating spread &ge; 2.5 points</td><td><strong>BLOCK</strong></td><td>Quarantine for human calibration review</td></tr>
+    <tr><td>6. Schedule Feed</td><td>Verifies employee exists in HRMS capacity feed before plan sizing</td><td><strong>BLOCK</strong></td><td>Hold plan; issue static checklist fallback</td></tr>
+    <tr><td>7. PII Scrubbing</td><td>Regex detection/masking of Aadhaar, PAN, Indian mobile (+91), personal webmail</td><td><strong>BLOCK</strong> (Aadhaar/PAN)<br/>WARN (contact)</td><td>Irreversibly masked to <span class="mono">[MASKED_*]</span> before Silver &amp; Quarantine persistence</td></tr>
+  </tbody>
+</table>
+
+<div class="callout callout-warn">
+  <strong>Live Quarantine Proof — Case 4 (<span class="mono">EMP-9999</span>, Vikram Rao):</strong>
+  Case 4 failed <strong>6 blocking gates (10 field-level violations)</strong> and was routed to <span class="mono">data/quarantine/EMP-9999_quarantine.json</span> with zero leakage into Silver, DuckDB, or OLTP. All <strong>6 PII tokens</strong> were masked prior to writing the quarantine snapshot:
+  <ul><li><strong class='mono'>SCHEMA_AND_MANDATORY_FIELDS</strong> (current_jd_version): Input should be a valid string</li><li><strong class='mono'>SCHEMA_AND_MANDATORY_FIELDS</strong> (target_jd_version): Input should be a valid string</li><li><strong class='mono'>SCHEMA_AND_MANDATORY_FIELDS</strong> (years_experience): Input should be greater than or equal to 0</li><li><strong class='mono'>DPDP_CONSENT_REQUIRED</strong> (consent_dpdp_granted): Explicit DPDP purpose-bound consent is missing or false.</li><li><strong class='mono'>OUTDATED_JD_VERSION</strong> (target_jd_id): JD &#x27;JD-LEGACY-001&#x27; is &#x27;deprecated&#x27; (superseded by JD-BE-SR).</li><li><strong class='mono'>OUTDATED_JD_VERSION</strong> (target_jd_version): Provided JD version &#x27;None&#x27; does not match active registry version &#x27;1.0&#x27;.</li><li><strong class='mono'>SHARP_FEEDBACK_CONFLICT</strong> (interview_feedback.panel_scores): Interviewer panel score spread is 4.0 (&gt;=2.5 threshold): {&#x27;system_design_interviewer_a&#x27;: 5.0, &#x27;system_design_interviewer_b&#x27;: 1.0}. Requires human calibration.</li><li><strong class='mono'>SHARP_FEEDBACK_CONFLICT</strong> (feedback_360.system_design): 360 feedback ratings for &#x27;system_design&#x27; conflict sharply (1.0 vs 5.0).</li><li><strong class='mono'>MISSING_SCHEDULE_FEED</strong> (schedules): No HRMS schedule/capacity feed found for &#x27;EMP-9999&#x27;. Fallback: hold plan generation pending HRMS sync.</li><li><strong class='mono'>SENSITIVE_PII_EXPOSURE</strong> (resume_text,week1_unsaid_notes): Detected 3 statutory PII token(s) ([&#x27;AADHAAR&#x27;, &#x27;PAN&#x27;]). Masked and quarantined per DPDP minimization.</li></ul>
+  <p class="small"><strong>Scrubbed Resume Snapshot:</strong> <span class="mono">Contact Vikram at [MASKED_PHONE] or [MASKED_PERSONAL_EMAIL]. Aadhaar [MASKED_AADHAAR], PAN [MASKED_PAN]. Backend developer.</span></p>
+</div>
+
+<h3>3.1 India DPDP Act 2023 Compliance &amp; RBAC Enforcement</h3>
+<p>Our governance module (<span class="mono">02_quality_gates/governance.py</span>) implements four operational DPDP Act 2023 controls: (1) <strong>Consent &amp; Notice</strong> via mandatory <span class="mono">consent_dpdp_granted</span> gating; (2) <strong>Purpose Limitation</strong> forbidding automated promotion/probation decisions; (3) <strong>Data Minimization</strong> by scrubbing statutory IDs and ingesting only numeric learning-hour capacity and coarse tags (<span class="mono">normal</span>/<span class="mono">leave</span>/<span class="mono">crunch</span>) without ever storing medical or personal leave reasons; and (4) <strong>Retention &amp; Erasure</strong> (90-day Bronze, 365-day Silver, cryptographic tombstone on erasure). Every role projection is logged in SQLite <span class="mono">access_audit_log</span>.</p>
+
+<table>
+  <thead><tr><th>Role &rarr; Target Employee</th><th>Interview Notes</th><th>Appraisals</th><th>360 Feedback</th><th>Permitted Silver Fields (Live Verified)</th></tr></thead>
+  <tbody><tr><td class='mono'>employee-&gt;EMP-1001</td><td>REDACTED</td><td>REDACTED</td><td>REDACTED</td><td class='small mono'>current_skills, department, employee_id, full_name, reconciled_unstructured, target_jd_id, target_jd_version, track</td></tr><tr><td class='mono'>hiring_manager-&gt;EMP-1001</td><td>YES</td><td>REDACTED</td><td>REDACTED</td><td class='small mono'>current_skills, department, employee_id, full_name, interview_feedback, reconciled_unstructured, schedule_capacity_summary, target_jd_id, target_jd_version, track, week1_unsaid_notes</td></tr><tr><td class='mono'>ld_partner-&gt;EMP-1001</td><td>REDACTED</td><td>REDACTED</td><td>REDACTED</td><td class='small mono'>department, employee_id, reconciled_unstructured, schedule_capacity_summary, target_jd_id, target_jd_version, track</td></tr><tr><td class='mono'>sme_assessor-&gt;EMP-1001</td><td>REDACTED</td><td>REDACTED</td><td>REDACTED</td><td class='small mono'>current_skills, employee_id, full_name, reconciled_unstructured, target_jd_id, track</td></tr><tr><td class='mono'>reporting_manager-&gt;EMP-1002</td><td>REDACTED</td><td>YES</td><td>YES</td><td class='small mono'>appraisal_history, current_jd_id, current_skills, department, employee_id, feedback_360, full_name, schedule_capacity_summary, target_jd_id, target_jd_version, track</td></tr><tr><td class='mono'>ld_partner-&gt;EMP-1002</td><td>REDACTED</td><td>REDACTED</td><td>REDACTED</td><td class='small mono'>department, employee_id, reconciled_unstructured, schedule_capacity_summary, target_jd_id, target_jd_version, track</td></tr></tbody>
+</table>
+
+<!-- SECTION 4 -->
+<div class="page-break"></div>
+<h2>4. Unified Feature Store, Skew, Leakage &amp; Fairness Safeguards <span class="tag">Human Decision · Gate D</span></h2>
+<p>Training-serving skew usually sneaks in when offline analytics teams write SQL feature aggregations in a warehouse while backend engineers rewrite slightly different Python logic for real-time serving. We closed that gap structurally: both our DuckDB offline warehouse load and our SQLite online serving store import and call the <strong>exact same function</strong>, <span class="mono">03_features/transforms.py::compute_employee_features()</span>. One computation feeds both stores, so there is no second implementation that could drift.</p>
+
+<h3>4.1 Feature Metadata Registry (11 Engineered Features)</h3>
+<table>
+  <thead><tr><th>Feature Name</th><th>Source</th><th>Formula</th><th>Leakage &amp; Fairness Safeguards</th></tr></thead>
+  <tbody><tr><td class='mono'><strong>jd_match_score</strong></td><td>silver_profiles.current_skills + jds.required_skills</td><td>mean(min(current_skill / required_skill, 1.0)) across target JD skills</td><td>PIT cutoff strictly enforces profile.event_ts &lt;= as_of_ts; forbids post_training_score<br/><em>Skill-only metric; excludes demographic, shift, and leave attributes</em></td></tr><tr><td class='mono'><strong>strength_score</strong></td><td>silver_profiles.interview_feedback / appraisal_history / feedback_360</td><td>Normalized (score / 5.0) from track-appropriate historical strength signal</td><td>Excludes any appraisal cycle or outcome timestamped after as_of_ts<br/><em>Uses peer/appraisal evidence independent of shift hours</em></td></tr><tr><td class='mono'><strong>improvement_severity</strong></td><td>silver_profiles.interview_feedback + skill gaps vs target JD</td><td>0.5 * normalized_raw_improvement + 0.5 * mean_positive_skill_deficit_ratio</td><td>Zero post-training rubric outcomes permitted in input dict<br/><em>Calibrated on technical competency gaps only</em></td></tr><tr><td class='mono'><strong>unsaid_responsibility_delta</strong></td><td>silver_profiles.reconciled_unstructured (Week-1 notes + ad-hoc KT docs)</td><td>min(1.0, sum(severity of items with in_formal_jd == False) / 2.0)</td><td>Only KT/Week-1 notes created &lt;= as_of_ts are reconciled<br/><em>Surfaces hidden team quirks so new hires are not blindsided</em></td></tr><tr><td class='mono'><strong>promotion_readiness_gap</strong></td><td>silver_profiles.current_skills vs target_jd (promotion track)</td><td>mean(max(0, target_req - current) / target_req) for promotion track, else 0.0</td><td>FORBIDDEN_LEAKAGE_FIELDS blocks promotion_outcome from entering features<br/><em>Evaluates skill delta only; never penalizes shift schedule or leave</em></td></tr><tr><td class='mono'><strong>stack_poc_delta</strong></td><td>silver_profiles.current_skills vs target PoC JD &amp; brief</td><td>fraction of target JD skills where current_skill &lt; 3.0 (novel stack gap)</td><td>Blocks poc_final_outcome in PIT validation<br/><em>Recognizes transferable skills (e.g. SQL -&gt; Spark SQL) via current_skills map</em></td></tr><tr><td class='mono'><strong>ramp_up_urgency</strong></td><td>required_module_hours / active_horizon_learning_hours</td><td>min(1.0, required_hours / max(active_non_leave_hours_in_deadline, 1.0))</td><td>Uses only known calendar slots as of as_of_ts<br/><em>Approved leave weeks extend effective window rather than inflating urgency penalty</em></td></tr><tr><td class='mono'><strong>weekly_available_hours</strong></td><td>schedules.weekly_slots (non-leave active weeks)</td><td>mean(available_hours for slot in horizon if slot.load_tag != &#x27;leave&#x27;)</td><td>Point-in-time schedule feed snapshot versioned per run<br/><em>Excludes approved leave weeks from mean so leave takers are not flagged low-capacity</em></td></tr><tr><td class='mono'><strong>fairness_normalized_capacity_ratio</strong></td><td>weekly_available_hours / SHIFT_COHORT_BASELINE_HOURS[shift_type]</td><td>weekly_available_hours / cohort_baseline_hours</td><td>Uses static HRMS shift contract metadata only<br/><em>Normalizes rotational night shift (4h/4h=1.0) equal to standard day shift (6h/6h=1.0)</em></td></tr><tr><td class='mono'><strong>high_load_week_count</strong></td><td>schedules.weekly_slots</td><td>count(slot where load_tag in {&#x27;high_load&#x27;, &#x27;crunch&#x27;})</td><td>Derived from scheduled release/audit windows known at as_of_ts<br/><em>Distinguishes work crunch from approved leave (never counts leave as crunch)</em></td></tr><tr><td class='mono'><strong>prerequisite_ordered_modules</strong></td><td>catalogue.modules + skill gaps + reconciled_unstructured</td><td>Kahn&#x27;s topological sort over required modules and transitive prerequisites</td><td>No post-training completion labels used<br/><em>Identical prerequisite rules applied uniformly across all employee cohorts</em></td></tr></tbody>
+</table>
+
+<h3>4.2 Point-in-Time (PIT) Data Leakage Guard</h3>
+<p>Before computing a single feature, <span class="mono">assert_point_in_time_safe(profile, as_of_ts)</span> enforces two hard invariants: (1) any payload containing future outcome keys (<span class="mono">post_training_score</span>, <span class="mono">promotion_outcome</span>, <span class="mono">probation_result</span>, <span class="mono">poc_final_outcome</span>, <span class="mono">future_appraisal_rating</span>, <span class="mono">rubric_pass_outcome</span>) immediately raises <span class="mono">DataLeakageError</span>; and (2) any record timestamped after the evaluation cutoff (<span class="mono">event_ts &gt; as_of_ts</span>) is rejected. Unit test <span class="mono">test_03_pit_data_leakage_guard_blocks_future_outcomes</span> proves both guards fire deterministically.</p>
+
+<h3>4.3 Verified Feature Snapshot &amp; Fairness Parity Audit</h3>
+<table>
+  <thead><tr><th>Emp ID</th><th>Track</th><th>JD Match</th><th>Strength</th><th>Imp. Sev</th><th>Unsaid &Delta;</th><th>Promo Gap</th><th>Stack &Delta;</th><th>Urgency</th><th>Fairness Ratio</th></tr></thead>
+  <tbody><tr><td class='mono'><strong>EMP-1001</strong></td><td>onboarding</td><td class='mono'>0.8281</td><td class='mono'>0.82</td><td class='mono'>0.4039</td><td class='mono'>0.825</td><td class='mono'>0.0</td><td class='mono'>0.4286</td><td class='mono'>0.4444</td><td class='mono'><strong>1.0</strong></td></tr><tr><td class='mono'><strong>EMP-1002</strong></td><td>promotion</td><td class='mono'>0.8024</td><td class='mono'>0.9</td><td class='mono'>0.3072</td><td class='mono'>0.0</td><td class='mono'>0.1944</td><td class='mono'>0.2857</td><td class='mono'>0.3077</td><td class='mono'><strong>0.975</strong></td></tr><tr><td class='mono'><strong>EMP-1003</strong></td><td>poc_shift</td><td class='mono'>0.5185</td><td class='mono'>0.86</td><td class='mono'>0.5407</td><td class='mono'>0.0</td><td class='mono'>0.0</td><td class='mono'>1.0</td><td class='mono'>0.6944</td><td class='mono'><strong>1.0</strong></td></tr><tr><td class='mono'><strong>EMP-1004</strong></td><td>promotion</td><td class='mono'>0.8556</td><td class='mono'>0.89</td><td class='mono'>0.2722</td><td class='mono'>0.0</td><td class='mono'>0.1444</td><td class='mono'>0.2857</td><td class='mono'>0.2708</td><td class='mono'><strong>1.0</strong></td></tr><tr><td class='mono'><strong>EMP-1005</strong></td><td>onboarding</td><td class='mono'>0.8714</td><td class='mono'>0.8</td><td class='mono'>0.3443</td><td class='mono'>0.425</td><td class='mono'>0.0</td><td class='mono'>0.4286</td><td class='mono'>0.3333</td><td class='mono'><strong>1.0</strong></td></tr></tbody>
+</table>
+
+<p><strong>Preventing Shift &amp; Leave Penalty Bias:</strong> A naive pipeline that uses raw weekly study hours penalizes rotational night-shift engineers (<span class="mono">EMP-1004</span>, contracted 4.0h/wk learning budget) and employees taking approved medical leave (<span class="mono">EMP-1005</span>, 0h during Weeks 2&ndash;3). Our transform divides active non-leave hours by each employee's shift-cohort baseline (<span class="mono">SHIFT_COHORT_BASELINE_HOURS</span>) and extends the effective deadline budget by approved leave weeks. DuckDB OLAP cohort verification confirms parity:</p>
+<table>
+  <thead><tr><th>Employee Cohort</th><th>Count</th><th>Avg Raw Hrs/Wk</th><th>Fairness-Normalized Capacity Ratio</th><th>Avg JD Match</th></tr></thead>
+  <tbody><tr><td><strong>approved_leave</strong></td><td class='mono'>1</td><td class='mono'>6.0 h/wk</td><td class='mono'><strong>1.0</strong></td><td class='mono'>0.871</td></tr><tr><td><strong>rotational_shift</strong></td><td class='mono'>1</td><td class='mono'>4.0 h/wk</td><td class='mono'><strong>1.0</strong></td><td class='mono'>0.856</td></tr><tr><td><strong>standard_day</strong></td><td class='mono'>3</td><td class='mono'>5.95 h/wk</td><td class='mono'><strong>0.992</strong></td><td class='mono'>0.716</td></tr></tbody>
+</table>
+<p class="small">Additionally, <span class="mono">test_07_leave_weeks_have_zero_allocations</span> verifies that <span class="mono">EMP-1005</span> receives exactly <strong>0.0 scheduled learning hours</strong> during approved leave Weeks 2 and 3.</p>
+
+<!-- SECTION 5 -->
+<div class="page-break"></div>
+<h2>5. Customised Plan, Evaluation Rubrics &amp; Event-Driven Schedule Engine <span class="tag">Human Decision · Gate E</span></h2>
+<p>Stage 4 (<span class="mono">04_plan_engine/</span>) turns online features and TF-IDF vector search hits into prerequisite-valid learning plans with objective post-training rubrics. We intentionally chose deterministic <strong>Kahn's topological sort + Vector grounding</strong> over pure free-form LLM plan generation because LLMs can hallucinate module IDs or silently invert prerequisite order when dates shift.</p>
+
+
+    <svg viewBox="0 0 920 155" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <text x="18" y="22" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#0f172a">Case 1 (Onboarding — EMP-1001) &amp; Case 3 (PoC Shift — EMP-1003) Prerequisite Chains Preserved Across v1 &rarr; v2 Schedule Shifts</text>
+
+      <!-- Case 1 Row -->
+      <text x="18" y="57" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700" fill="#065f46">Case 1:</text>
+      <rect x="72" y="38" width="170" height="32" rx="6" fill="#d1fae5" stroke="#10b981"/>
+      <text x="157" y="52" text-anchor="middle" font-family="Consolas,monospace" font-size="9.2" font-weight="700" fill="#064e3b">MOD-OPS-UNSAID-101</text>
+      <text x="157" y="64" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" fill="#065f46">3h &middot; W1 &rarr; W1 (Week-1 KT)</text>
+
+      <rect x="266" y="38" width="160" height="32" rx="6" fill="#e0ebff" stroke="#3b82f6"/>
+      <text x="346" y="52" text-anchor="middle" font-family="Consolas,monospace" font-size="9.2" font-weight="700" fill="#1e3a8a">MOD-KAFKA-101</text>
+      <text x="346" y="64" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" fill="#1e40af">4h &middot; W1-W2 &rarr; W1-W2</text>
+
+      <line x1="426" y1="54" x2="458" y2="54" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+      <rect x="460" y="38" width="175" height="32" rx="6" fill="#e0ebff" stroke="#3b82f6"/>
+      <text x="547" y="52" text-anchor="middle" font-family="Consolas,monospace" font-size="9.2" font-weight="700" fill="#1e3a8a">MOD-KAFKA-201</text>
+      <text x="547" y="64" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" fill="#1e40af">5h &middot; W2 &rarr; W2-W4 (+2w)</text>
+
+      <rect x="665" y="38" width="160" height="32" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+      <text x="745" y="52" text-anchor="middle" font-family="Consolas,monospace" font-size="9.2" font-weight="700" fill="#4c1d95">MOD-OTEL-101</text>
+      <text x="745" y="64" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8.2" fill="#5b21b6">4h &middot; W3 &rarr; W4-W5 (+2w)</text>
+
+      <!-- Case 3 Row -->
+      <text x="18" y="118" font-family="Segoe UI,sans-serif" font-size="9.5" font-weight="700" fill="#92400e">Case 3:</text>
+      <rect x="72" y="96" width="136" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="140" y="111" text-anchor="middle" font-family="Consolas,monospace" font-size="9" font-weight="700" fill="#78350f">MOD-AWS-101</text>
+      <text x="140" y="124" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8" fill="#92400e">4h &middot; W1 &rarr; W1</text>
+
+      <rect x="224" y="96" width="136" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="292" y="111" text-anchor="middle" font-family="Consolas,monospace" font-size="9" font-weight="700" fill="#78350f">MOD-PY-101</text>
+      <text x="292" y="124" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8" fill="#92400e">4h &middot; W1-2 &rarr; W1-3</text>
+
+      <line x1="360" y1="114" x2="386" y2="114" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+      <rect x="388" y="96" width="146" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="461" y="111" text-anchor="middle" font-family="Consolas,monospace" font-size="9" font-weight="700" fill="#78350f">MOD-SPARK-101</text>
+      <text x="461" y="124" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8" fill="#92400e">6h &middot; W2-3 &rarr; W3-4</text>
+
+      <line x1="534" y1="114" x2="560" y2="114" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr2)"/>
+      <path d="M 140 132 L 140 144 L 635 144 L 635 134" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4 2" marker-end="url(#arr2)"/>
+
+      <rect x="562" y="96" width="146" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="635" y="111" text-anchor="middle" font-family="Consolas,monospace" font-size="9" font-weight="700" fill="#78350f">MOD-DELTA-201</text>
+      <text x="635" y="124" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8" fill="#92400e">5h &middot; W3-4 &rarr; W4-5</text>
+
+      <line x1="708" y1="114" x2="734" y2="114" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+      <rect x="736" y="96" width="164" height="36" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="818" y="111" text-anchor="middle" font-family="Consolas,monospace" font-size="9" font-weight="700" fill="#991b1b">MOD-RAG-301</text>
+      <text x="818" y="124" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="8" fill="#991b1b">6h &middot; W4-5 &rarr; W5-6 (+1w)</text>
+    </svg>
+    
+<p class="small" style="text-align:center;margin-top:4px;"><strong>Figure 2:</strong> Prerequisite DAGs for Case 1 (Onboarding) and Case 3 (PoC Shift) showing exact week windows before (v1) and after (v2) the Weeks 2&ndash;3 crunch.</p>
+
+<h3>5.1 Sample Customised Plans &amp; Post-Training Evaluation Rubrics (Cases 1&ndash;3)</h3>
+<h4>Case 1 — New-Hire Onboarding (Ananya Deshmukh) &mdash; <span class='mono'>PLAN-EMP-1001-v1</span> (16.0h, Est. W3 / Deadline W6)</h4><table><thead><tr><th>#</th><th>Module &amp; Prereqs</th><th>Initial Window</th><th>Why Selected (Provenance)</th><th>Post-Training Evaluation Rubric</th></tr></thead><tbody><tr><td class='mono'>1</td><td><strong class='mono'>MOD-OPS-UNSAID-101</strong><br/>Legacy Jenkins Operations &amp; Finance Ops Reconciliation<br/><span class='small'>Hours: 3.0h &middot; Prereqs: None</span></td><td class='mono'>W1&ndash;W1<br/>Eval: 2026-04-11</td><td>Week-1 unsaid delta: Legacy Jenkins Lock-File &amp; Rollback Quirk (provenance: EMP-1001:week1_notes, DOC-KT-001); Week-1 unsaid delta: Informal Tuesday Finance Ops CSV Settlement Digest (provenance: EMP-1001:week1_notes, DOC-KT-001)</td><td><strong>RUB-OPS-UNSAID-101</strong> (&ge;75%)<br/>Execute legacy Jenkins rollback job, recover from /var/lock/pay_deploy.lock collision, and reconcile settlement digits against Tuesday 11:00 AM Finance Ops CSV using correct column order.<br/><span class='small'>Reviewer: <strong>Reporting Manager</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>2</td><td><strong class='mono'>MOD-KAFKA-101</strong><br/>Kafka Dead Letter Queue Patterns &amp; Poison Pill Recovery<br/><span class='small'>Hours: 4.0h &middot; Prereqs: None</span></td><td class='mono'>W1&ndash;W2<br/>Eval: 2026-04-18</td><td>Closes JD skill deficit in &#x27;kafka_dlq_patterns&#x27; (gap=43%); Ad-hoc/PoC reinforcement: Kafka Poison-Pill DLQ Replay Runbook (provenance: DOC-KT-001)</td><td><strong>RUB-KAFKA-101</strong> (&ge;75%)<br/>Diagnose poison-pill message in production Kafka topic, construct DLQ recovery script, and replay corrected payload to target partition.<br/><span class='small'>Reviewer: <strong>SME Assessor</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>3</td><td><strong class='mono'>MOD-KAFKA-201</strong><br/>Payment Idempotency &amp; Kafka Transaction Semantics<br/><span class='small'>Hours: 5.0h &middot; Prereqs: MOD-KAFKA-101</span></td><td class='mono'>W2&ndash;W2<br/>Eval: 2026-04-18</td><td>Closes JD skill deficit in &#x27;payment_idempotency&#x27; (gap=38%)</td><td><strong>RUB-KAFKA-201</strong> (&ge;80%)<br/>Design idempotent payment settlement system with Kafka exactly-once semantics; implement duplicate detection using idempotency keys; validate settlement correctness across network retries.<br/><span class='small'>Reviewer: <strong>Hiring Manager</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>4</td><td><strong class='mono'>MOD-OTEL-101</strong><br/>OpenTelemetry Distributed Tracing for Microservices<br/><span class='small'>Hours: 4.0h &middot; Prereqs: None</span></td><td class='mono'>W3&ndash;W3<br/>Eval: 2026-04-25</td><td>Closes JD skill deficit in &#x27;distributed_tracing&#x27; (gap=37%)</td><td><strong>RUB-OTEL-101</strong> (&ge;75%)<br/>Instrument three-service call chain (API → Payment Service → Settlement) with OpenTelemetry; correlate traces across service boundaries; identify latency bottleneck using span attributes.<br/><span class='small'>Reviewer: <strong>SME Assessor</strong> (Human Sign-off)</span></td></tr></tbody></table><h4>Case 2 — Internal Promotion L4 &rarr; L6 (Rohan Kulkarni) &mdash; <span class='mono'>PLAN-EMP-1002-v1</span> (18.0h, Est. W3 / Deadline W10)</h4><table><thead><tr><th>#</th><th>Module &amp; Prereqs</th><th>Initial Window</th><th>Why Selected (Provenance)</th><th>Post-Training Evaluation Rubric</th></tr></thead><tbody><tr><td class='mono'>1</td><td><strong class='mono'>MOD-RFC-101</strong><br/>RFC Architecture Governance &amp; Design Review Framework<br/><span class='small'>Hours: 5.0h &middot; Prereqs: None</span></td><td class='mono'>W1&ndash;W1<br/>Eval: 2026-04-11</td><td>Closes JD skill deficit in &#x27;rfc_architecture_governance&#x27; (gap=40%)</td><td><strong>RUB-RFC-101</strong> (&ge;80%)<br/>Author architecture RFC for medallion lakehouse; collect cross-team feedback (data, analytics, ML); incorporate reviewer concerns; reach consensus on data governance model.<br/><span class='small'>Reviewer: <strong>Principal Architect</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>2</td><td><strong class='mono'>MOD-FINOPS-201</strong><br/>Cloud FinOps Modeling &amp; Cost Governance for Data Platforms<br/><span class='small'>Hours: 4.0h &middot; Prereqs: MOD-RFC-101</span></td><td class='mono'>W1&ndash;W2<br/>Eval: 2026-04-18</td><td>Closes JD skill deficit in &#x27;cloud_finops_modeling&#x27; (gap=40%)</td><td><strong>RUB-FINOPS-201</strong> (&ge;80%)<br/>Build cost model for Bronze-Silver-Gold medallion with AWS S3 egress, Databricks compute, and RI amortization; forecast annual FinOps KPIs; propose cost optimization.<br/><span class='small'>Reviewer: <strong>Reporting Manager</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>3</td><td><strong class='mono'>MOD-ALIGN-201</strong><br/>Cross-Team Alignment &amp; PoC Stakeholder Management<br/><span class='small'>Hours: 4.0h &middot; Prereqs: MOD-RFC-101</span></td><td class='mono'>W2&ndash;W3<br/>Eval: 2026-04-25</td><td>Closes JD skill deficit in &#x27;cross_team_alignment&#x27; (gap=31%)</td><td><strong>RUB-ALIGN-201</strong> (&ge;75%)<br/>Coordinate PoC kickoff meeting between Data Platform and Analytics; document Delta Bronze-Silver-Gold expectations; schedule demo milestones; resolve cross-team dependency blockers.<br/><span class='small'>Reviewer: <strong>PoC Manager</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>4</td><td><strong class='mono'>MOD-INC-101</strong><br/>SEV1 Incident Command &amp; Post-Mortem Facilitation<br/><span class='small'>Hours: 5.0h &middot; Prereqs: None</span></td><td class='mono'>W3&ndash;W3<br/>Eval: 2026-04-25</td><td>Closes JD skill deficit in &#x27;sev1_incident_command&#x27; (gap=25%)</td><td><strong>RUB-INC-101</strong> (&ge;80%)<br/>Lead simulated payment gateway SEV1 (full outage, 2-hour duration); execute war room communication, runbook procedures, and blameless post-mortem facilitation.<br/><span class='small'>Reviewer: <strong>Hiring Manager</strong> (Human Sign-off)</span></td></tr></tbody></table><h4>Case 3 — Work-Stack / PoC Shift (Meera Nair) &mdash; <span class='mono'>PLAN-EMP-1003-v1</span> (25.0h, Est. W5 / Deadline W6)</h4><table><thead><tr><th>#</th><th>Module &amp; Prereqs</th><th>Initial Window</th><th>Why Selected (Provenance)</th><th>Post-Training Evaluation Rubric</th></tr></thead><tbody><tr><td class='mono'>1</td><td><strong class='mono'>MOD-AWS-101</strong><br/>AWS S3 IAM Security &amp; Least-Privilege Role Boundaries<br/><span class='small'>Hours: 4.0h &middot; Prereqs: None</span></td><td class='mono'>W1&ndash;W1<br/>Eval: 2026-04-11</td><td>Closes JD skill deficit in &#x27;aws_s3_iam_security&#x27; (gap=40%); Ad-hoc/PoC reinforcement: AWS S3 Least-Privilege IAM Role Boundary (provenance: EMP-1003:poc_brief, DOC-MTG-002)</td><td><strong>RUB-AWS-101</strong> (&ge;80%)<br/>Design S3 bucket policy and IAM role boundary for Data Platform team; demonstrate least-privilege cross-account access; validate audit logs capture all access.<br/><span class='small'>Reviewer: <strong>SME Assessor</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>2</td><td><strong class='mono'>MOD-PY-101</strong><br/>Python Fundamentals for Data Engineers<br/><span class='small'>Hours: 4.0h &middot; Prereqs: None</span></td><td class='mono'>W1&ndash;W2<br/>Eval: 2026-04-18</td><td>Closes JD skill deficit in &#x27;python&#x27; (gap=26%)</td><td><strong>RUB-PY-101</strong> (&ge;75%)<br/>Build data transformation script: read CSV, apply type hints, filter rows with lambda, group by key using pandas, write Parquet with schema validation.<br/><span class='small'>Reviewer: <strong>SME Assessor</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>3</td><td><strong class='mono'>MOD-SPARK-101</strong><br/>PySpark on Databricks &amp; Cluster Optimization<br/><span class='small'>Hours: 6.0h &middot; Prereqs: MOD-PY-101</span></td><td class='mono'>W2&ndash;W3<br/>Eval: 2026-04-25</td><td>Closes JD skill deficit in &#x27;pyspark_databricks&#x27; (gap=58%)</td><td><strong>RUB-SPARK-101</strong> (&ge;80%)<br/>Build PySpark job on Databricks: read partitioned S3 Parquet, apply RDD and DataFrame transformations, optimize shuffle using broadcast joins, write medallion Silver layer.<br/><span class='small'>Reviewer: <strong>SME Assessor</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>4</td><td><strong class='mono'>MOD-DELTA-201</strong><br/>Delta Lake Medallion Architecture (Bronze-Silver-Gold)<br/><span class='small'>Hours: 5.0h &middot; Prereqs: MOD-SPARK-101, MOD-AWS-101</span></td><td class='mono'>W3&ndash;W4<br/>Eval: 2026-05-02</td><td>Closes JD skill deficit in &#x27;delta_lake_medallion&#x27; (gap=57%); Ad-hoc/PoC reinforcement: Databricks Delta Lake Medallion (Bronze/Silver/Gold) (provenance: EMP-1003:poc_brief, DOC-MTG-002)</td><td><strong>RUB-DELTA-201</strong> (&ge;80%)<br/>Design medallion data model: Bronze (raw CDC ingestion), Silver (deduplicated, type-converted), Gold (aggregated metrics); implement schema evolution and time-travel queries; validate ACID compliance.<br/><span class='small'>Reviewer: <strong>Principal Architect</strong> (Human Sign-off)</span></td></tr><tr><td class='mono'>5</td><td><strong class='mono'>MOD-RAG-301</strong><br/>Vector RAG Evaluation &amp; Groundedness Assessment (LLM Ops)<br/><span class='small'>Hours: 6.0h &middot; Prereqs: MOD-DELTA-201</span></td><td class='mono'>W4&ndash;W5<br/>Eval: 2026-05-09</td><td>Closes JD skill deficit in &#x27;vector_rag_eval&#x27; (gap=60%); Ad-hoc/PoC reinforcement: Vector RAG Groundedness &amp; Citation Evaluation (provenance: EMP-1003:poc_brief, DOC-MTG-002)</td><td><strong>RUB-RAG-301</strong> (&ge;80%)<br/>Build RAG evaluation system: embed 100 customer support docs into vector index; retrieve top-k relevant docs for 10 test queries; measure groundedness &gt;=85% citation accuracy; demo readiness for executive presentation.<br/><span class='small'>Reviewer: <strong>PoC Manager</strong> (Human Sign-off)</span></td></tr></tbody></table>
+
+<h3>5.2 Event-Driven Schedule Recalculation &amp; Versioned Timeline Diffs (v1 &rarr; v2)</h3>
+<p>When a live schedule disruption arrives (<span class="mono">6.0h/wk &rarr; 1.5h/wk</span> across Weeks 2&ndash;3 due to Q2 Payments Release Crunch for Case 1, SOC2 Audit &amp; Client Travel for Case 2, and a P1 Java Billing Hotfix for Case 3), <span class="mono">apply_schedule_change_event()</span> updates non-leave weekly slots, re-packs modules respecting every prerequisite completion floor (<span class="mono">start_week &ge; max(prereq.end_week)</span>), validates <span class="mono">assert_prerequisites_preserved()</span>, bumps <span class="mono">plan_version</span> from 1 to 2, and writes a versioned diff to SQLite OLTP and DuckDB OLAP.</p>
+
+<table>
+  <thead><tr><th>Employee &amp; Track</th><th>Disruption Event</th><th>Completion &amp; Invariants</th><th>Module-by-Module Before &rarr; After Diff</th></tr></thead>
+  <tbody><tr><td class='mono'><strong>EMP-1001</strong><br/>onboarding</td><td>EVT-SCH-001 (6.0h/wk -&gt; 1.5h/wk, W2,3)</td><td class='mono'>W3 &rarr; <strong>W5</strong> (+2w)<br/>Prereqs OK: <strong>True</strong><br/>Latency: <strong>1.69 ms</strong></td><td class='small'><span class='mono'>MOD-OPS-UNSAID-101</span>: W1-W1 &rarr; <strong>W1-W1</strong> (eval 2026-04-11 &rarr; 2026-04-11)<br/><span class='mono'>MOD-KAFKA-101</span>: W1-W2 &rarr; <strong>W1-W2</strong> (eval 2026-04-18 &rarr; 2026-04-18)<br/><span class='mono'>MOD-KAFKA-201</span>: W2-W2 &rarr; <strong>W2-W4</strong> (eval 2026-04-18 &rarr; 2026-05-02)<br/><span class='mono'>MOD-OTEL-101</span>: W3-W3 &rarr; <strong>W4-W5</strong> (eval 2026-04-25 &rarr; 2026-05-09)</td></tr><tr><td class='mono'><strong>EMP-1002</strong><br/>promotion</td><td>EVT-SCH-002 (6.0h/wk -&gt; 1.5h/wk, W2,3)</td><td class='mono'>W3 &rarr; <strong>W5</strong> (+2w)<br/>Prereqs OK: <strong>True</strong><br/>Latency: <strong>0.54 ms</strong></td><td class='small'><span class='mono'>MOD-RFC-101</span>: W1-W1 &rarr; <strong>W1-W1</strong> (eval 2026-04-11 &rarr; 2026-04-11)<br/><span class='mono'>MOD-FINOPS-201</span>: W1-W2 &rarr; <strong>W1-W3</strong> (eval 2026-04-18 &rarr; 2026-04-25)<br/><span class='mono'>MOD-ALIGN-201</span>: W2-W3 &rarr; <strong>W4-W4</strong> (eval 2026-04-25 &rarr; 2026-05-02)<br/><span class='mono'>MOD-INC-101</span>: W3-W3 &rarr; <strong>W4-W5</strong> (eval 2026-04-25 &rarr; 2026-05-09)</td></tr><tr><td class='mono'><strong>EMP-1003</strong><br/>poc_shift</td><td>EVT-SCH-003 (6.0h/wk -&gt; 1.5h/wk, W2,3)</td><td class='mono'>W5 &rarr; <strong>W6</strong> (+1w)<br/>Prereqs OK: <strong>True</strong><br/>Latency: <strong>1.722 ms</strong></td><td class='small'><span class='mono'>MOD-AWS-101</span>: W1-W1 &rarr; <strong>W1-W1</strong> (eval 2026-04-11 &rarr; 2026-04-11)<br/><span class='mono'>MOD-PY-101</span>: W1-W2 &rarr; <strong>W1-W3</strong> (eval 2026-04-18 &rarr; 2026-04-25)<br/><span class='mono'>MOD-SPARK-101</span>: W2-W3 &rarr; <strong>W3-W4</strong> (eval 2026-04-25 &rarr; 2026-05-02)<br/><span class='mono'>MOD-DELTA-201</span>: W3-W4 &rarr; <strong>W4-W5</strong> (eval 2026-05-02 &rarr; 2026-05-09)<br/><span class='mono'>MOD-RAG-301</span>: W4-W5 &rarr; <strong>W5-W6</strong> (eval 2026-05-09 &rarr; 2026-05-16)</td></tr></tbody>
+</table>
+
+<!-- SECTION 6 -->
+<div class="page-break"></div>
+<h2>6. Versioning, Orchestration, Drift Monitoring &amp; Tool Justification <span class="tag">Human Decision · Gate E &amp; F</span></h2>
+<h3>6.1 Full Reproducibility, SHA-256 Lineage &amp; Rollback</h3>
+<p>Every pipeline execution writes a content-addressed manifest (<span class="mono">outputs/lineage_manifest.json</span>) capturing SHA-256 digests of all 8 raw input files, all 5 core logic/rules modules, the feature schema version (<span class="mono">fs-2026.04.v1</span>), rules version (<span class="mono">rules-2026.04.v1</span>), and every generated v1/v2 plan hash (e.g., <span class="mono">PLAN-EMP-1001-v1</span> = <span class="mono">5e9b831adbed797b...</span>, <span class="mono">v2</span> = <span class="mono">be3a66dada1d9b12...</span>). If a manager rejects a recalculated v2 schedule or a rules rollout regresses, <span class="mono">rollback_plan_version(oltp, emp_id, 1)</span> restores v1 atomically (verified in <span class="mono">test_08</span>).</p>
+
+<h3>6.2 End-to-End Orchestration &amp; Stage-Level Observability</h3>
+<p>The orchestrator (<span class="mono">05_orchestration/pipeline.py</span>) chains all five stages with structured JSONL audit logs automatically split into three focused evidence files under <span class="mono">logs/</span>: (1) <span class="mono">run_01_pass_e2e.jsonl</span> (clean pass flow), (2) <span class="mono">run_02_quarantine_case4.jsonl</span> (Case 4 quarantine &amp; PII mask trace), and (3) <span class="mono">run_03_schedule_event_recalc.jsonl</span> (live event recalculation &amp; drift trace). The entire system is verifiable in one command via <span class="mono">python run_app.py --cli</span> (CLI + 8/8 unit tests) or <span class="mono">python run_app.py</span> (interactive 6-tab Web GUI).</p>
+
+<h3>6.3 Continual-Learning &amp; Drift Monitoring Triggers</h3>
+<p>Stage 5 (<span class="mono">05_orchestration/drift_monitor.py</span>) evaluates five concrete data, covariate, concept, and operational drift triggers on every run (<span class="mono">auto_retrain_or_auto_modify = False</span> — human review mandatory):</p>
+<table>
+  <thead><tr><th>Trigger ID</th><th>Severity</th><th>Detected Signal (Verified Live Run)</th><th>Recommended Human-Approved Action</th></tr></thead>
+  <tbody><tr><td class='mono'><strong>DRIFT-JD-001</strong></td><td>HIGH</td><td>1 profile(s) referenced deprecated/unversioned JD ([&#x27;EMP-9999&#x27;]).</td><td>Notify HRIS owner to migrate legacy JD mappings and re-index active JDs in Vector Store.</td></tr><tr><td class='mono'><strong>DRIFT-PROMO-002</strong></td><td>MEDIUM</td><td>Mean promotion_readiness_gap is 0.169 across 2 promotion candidates.</td><td>Review L6 RFC &amp; FinOps competency calibration with L&amp;D Partner before next promotion sweep.</td></tr><tr><td class='mono'><strong>DRIFT-STACK-003</strong></td><td>HIGH</td><td>High novel stack delta (&gt;=0.50) detected for PoC cohort [&#x27;EMP-1003&#x27;] (Java/Oracle -&gt; Databricks/Delta/RAG).</td><td>Expand L&amp;D catalogue with fast-track bridge labs and validate Vector RAG rubric relevance with SMEs.</td></tr><tr><td class='mono'><strong>DRIFT-SCHED-004</strong></td><td>MEDIUM</td><td>3/3 disrupted plan(s) slipped &gt;=1 week; deadline breach risk for none.</td><td>Escalate PoC/Onboarding scope trade-off to Manager (e.g., protect 3h/wk study block or defer non-critical modules).</td></tr><tr><td class='mono'><strong>DRIFT-UNSAID-005</strong></td><td>MEDIUM</td><td>Significant Week-1 unsaid delta (&gt;=0.40) found for [&#x27;EMP-1001&#x27;, &#x27;EMP-1005&#x27;] (legacy Jenkins lock + Finance Ops CSV).</td><td>Propose formalizing recurring unsaid tasks into JD-BE-SR v2.4 during quarterly JD review.</td></tr></tbody>
+</table>
+
+<h3>6.4 Tool Stack Trade-Off Justification</h3>
+<table>
+  <thead><tr><th>Pipeline Layer</th><th>Selected Tool</th><th>Alternatives Considered</th><th>Why Selected for This Architecture</th></tr></thead>
+  <tbody>
+    <tr><td>Quality Gates</td><td>Pydantic v2 + Regex Scrubber</td><td>Great Expectations, Cloud DLP</td><td>Zero-external-call PII scrubbing (DPDP compliant), typed validation errors, millisecond runtime.</td></tr>
+    <tr><td>OLAP Warehouse</td><td>DuckDB</td><td>Snowflake, BigQuery, Pandas CSV</td><td>Real columnar SQL analytics and cohort fairness queries inside a portable local file.</td></tr>
+    <tr><td>Vector Store</td><td>SQLite TF-IDF Cosine</td><td>ChromaDB, Pinecone, OpenAI Embeddings</td><td>100% deterministic, zero API key / download flakiness, transparent cosine scores for auditability.</td></tr>
+    <tr><td>OLTP &amp; Feature Store</td><td>SQLite + Shared Python Module</td><td>Feast + Redis, PostgreSQL</td><td>Eliminates offline/online skew structurally while keeping deployment single-command and &lt;8 MB.</td></tr>
+    <tr><td>Orchestration &amp; UI</td><td>Modular Python + Stdlib Web GUI</td><td>Airflow, Prefect, Streamlit</td><td>Zero heavy daemon overhead; interactive browser console lets evaluators test RBAC &amp; What-If crunches live.</td></tr>
+  </tbody>
+</table>
+
+<!-- APPENDICES -->
+<div class="page-break"></div>
+<h2>Appendix A — Human Decision Log (Gates A&ndash;F)</h2>
+<table>
+  <thead><tr><th>Gate</th><th>Owner</th><th>Options Evaluated</th><th>Chosen Option</th><th>Team's Rationale</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Gate A</strong></td><td>[Member 1 Name]</td><td>Auto-approve plans vs. Draft-only HITL; raw KPIs vs. fairness parity</td><td>Draft-only HITL + strict Must-Not-Do + 0.95 fairness floor</td><td>HR promotion/probation decisions carry legal and morale risk; AI must stay advisory with explicit manager &amp; SME sign-off.</td></tr>
+    <tr><td><strong>Gate B</strong></td><td>[Member 2 Name]</td><td>(1) Lean Python+DuckDB+SQLite; (2) n8n low-code; (3) Databricks Community</td><td>Option 1: Lean Python + DuckDB + SQLite + Local TF-IDF</td><td>Runs offline in &lt;4s with zero cloud lock-in, preserves all 5 architectural storage layers, and fits easily under the 8 MB zip limit.</td></tr>
+    <tr><td><strong>Gate C</strong></td><td>[Member 2 Name]</td><td>Soft-warn bad records vs. Hard Quarantine; LLM PII redaction vs. Regex</td><td>Hard Quarantine + Deterministic Regex PII Masking + 6-Role RBAC</td><td>Sending raw Aadhaar/PAN to an external LLM violates DPDP minimization; imputing missing JDs or averaging 5-vs-1 feedback corrupts plans.</td></tr>
+    <tr><td><strong>Gate D</strong></td><td>[Member 3 Name]</td><td>Feast+Redis vs. Parquet+YAML vs. Shared Transform + SQLite/DuckDB</td><td>Single Shared Python Transform + SQLite Online / DuckDB Offline</td><td>One canonical function guarantees 0.0 training-serving skew without operational sprawl; cohort normalization prevents shift/leave bias.</td></tr>
+    <tr><td><strong>Gate E</strong></td><td>[Member 4 Name]</td><td>Pure LLM plans vs. Kahn DAG + Vector; MLflow vs. SHA-256 Manifest</td><td>Kahn DAG + TF-IDF Vector + SHA-256 Manifest + Stdlib GUI</td><td>Guarantees zero prerequisite inversions under live crunch shifts, gives sub-2ms recalculation, and offers tamper-evident rollback.</td></tr>
+    <tr><td><strong>Gate F</strong></td><td>Full Team</td><td>CLI-only prototype vs. CLI + Interactive Web GUI + Video Demo</td><td>Unified <span class="mono">run_app.py</span> (GUI + CLI) + PDF + Demo Video</td><td>Makes live evaluation effortless: professors can click through Quarantine, RBAC, and What-If crunches in 30 seconds or run one CLI command.</td></tr>
+  </tbody>
+</table>
+
+<h2>Appendix B — Transparent AI Contribution Log &amp; Real Engineering Debugging Notes</h2>
+<table>
+  <thead><tr><th>Artifact / Stage</th><th>Human Owner</th><th>How AI Assisted</th><th>What Our Team Reviewed, Changed &amp; Debugged</th></tr></thead>
+  <tbody>
+    <tr><td>CONOPS &amp; Metrics</td><td>[Member 1 Name]</td><td>Structured initial persona &amp; metric templates</td><td>Defined Must-Not-Do guardrails, added PoC Manager persona, calibrated shift/leave fairness targets and Week-1 unsaid boundary.</td></tr>
+    <tr><td>Synthetic Dataset (<span class="mono">data/raw_inputs/</span>)</td><td>All 4 Members</td><td>Drafted boilerplate JSON module/rubric entries</td><td>Authored realistic Indian enterprise scenarios (Payments Jenkins lock, Finance Ops CSV, Java&rarr;Databricks PoC); caught and fixed missing <span class="mono">"onboarding"</span> track tag on <span class="mono">MOD-KAFKA-201</span> so Case 1 gets the full Kafka prerequisite chain.</td></tr>
+    <tr><td>Storage &amp; Quality Gates</td><td>[Member 2 Name]</td><td>Assisted with Pydantic validator boilerplate</td><td>Designed DPDP consent/PII rules, tightened RBAC so L&amp;D Partner &amp; SME Assessor cannot read interview/360 notes, and fixed Python <span class="mono">sqlite3</span> unclosed-handle <span class="mono">ResourceWarning</span> leaks using <span class="mono">contextlib.closing</span>.</td></tr>
+    <tr><td>Feature Store &amp; Guards</td><td>[Member 3 Name]</td><td>Helped draft metadata table formatting</td><td>Architected the single shared transform (one computation feeding both stores), PIT deny-list, and shift/leave fairness ratio verified via DuckDB SQL.</td></tr>
+    <tr><td>Plan Engine, GUI &amp; Tests</td><td>[Member 4 Name]</td><td>Drafted initial test skeleton &amp; HTML layout</td><td>Verified Kahn DAG &amp; leave-week 0h constraints, aligned unit test assertions with serialized list schemas (<span class="mono">timeline_diffs.json</span>, <span class="mono">fairness_parity_report.json</span>), and verified all 6 GUI tabs + 8/8 tests cleanly.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

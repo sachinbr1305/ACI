@@ -1,0 +1,182 @@
+{
+  "run_id": "RUN-20260406-E2E",
+  "quarantined_at": "2026-12-14T13:07:47Z",
+  "employee_id": "EMP-9999",
+  "gate_result": {
+    "employee_id": "EMP-9999",
+    "passed": false,
+    "decision": "QUARANTINE",
+    "block_errors": [
+      {
+        "gate": "SCHEMA_AND_MANDATORY_FIELDS",
+        "severity": "BLOCK",
+        "field": "current_jd_version",
+        "message": "Input should be a valid string"
+      },
+      {
+        "gate": "SCHEMA_AND_MANDATORY_FIELDS",
+        "severity": "BLOCK",
+        "field": "target_jd_version",
+        "message": "Input should be a valid string"
+      },
+      {
+        "gate": "SCHEMA_AND_MANDATORY_FIELDS",
+        "severity": "BLOCK",
+        "field": "years_experience",
+        "message": "Input should be greater than or equal to 0"
+      },
+      {
+        "gate": "DPDP_CONSENT_REQUIRED",
+        "severity": "BLOCK",
+        "field": "consent_dpdp_granted",
+        "message": "Explicit DPDP purpose-bound consent is missing or false."
+      },
+      {
+        "gate": "OUTDATED_JD_VERSION",
+        "severity": "BLOCK",
+        "field": "target_jd_id",
+        "message": "JD 'JD-LEGACY-001' is 'deprecated' (superseded by JD-BE-SR)."
+      },
+      {
+        "gate": "OUTDATED_JD_VERSION",
+        "severity": "BLOCK",
+        "field": "target_jd_version",
+        "message": "Provided JD version 'None' does not match active registry version '1.0'."
+      },
+      {
+        "gate": "SHARP_FEEDBACK_CONFLICT",
+        "severity": "BLOCK",
+        "field": "interview_feedback.panel_scores",
+        "message": "Interviewer panel score spread is 4.0 (>=2.5 threshold): {'system_design_interviewer_a': 5.0, 'system_design_interviewer_b': 1.0}. Requires human calibration."
+      },
+      {
+        "gate": "SHARP_FEEDBACK_CONFLICT",
+        "severity": "BLOCK",
+        "field": "feedback_360.system_design",
+        "message": "360 feedback ratings for 'system_design' conflict sharply (1.0 vs 5.0)."
+      },
+      {
+        "gate": "MISSING_SCHEDULE_FEED",
+        "severity": "BLOCK",
+        "field": "schedules",
+        "message": "No HRMS schedule/capacity feed found for 'EMP-9999'. Fallback: hold plan generation pending HRMS sync."
+      },
+      {
+        "gate": "SENSITIVE_PII_EXPOSURE",
+        "severity": "BLOCK",
+        "field": "resume_text,week1_unsaid_notes",
+        "message": "Detected 3 statutory PII token(s) (['AADHAAR', 'PAN']). Masked and quarantined per DPDP minimization."
+      }
+    ],
+    "warnings": [
+      {
+        "gate": "RUBRIC_CATALOGUE_HYGIENE",
+        "severity": "WARN",
+        "field": "rubrics",
+        "message": "Excluded 1 deprecated rubric(s) from active mapping: ['RUB-OLD-001']"
+      }
+    ],
+    "pii_findings_count": 6,
+    "fallback_action": {
+      "route": "data/quarantine/",
+      "notify_roles": [
+        "L&D Partner",
+        "HR Data Steward"
+      ],
+      "plan_engine_behavior": "BLOCKED \u2014 fallback static onboarding checklist only; excluded from feature store & KPIs",
+      "remediation_required": [
+        "SCHEMA_AND_MANDATORY_FIELDS",
+        "DPDP_CONSENT_REQUIRED",
+        "OUTDATED_JD_VERSION",
+        "SHARP_FEEDBACK_CONFLICT",
+        "MISSING_SCHEDULE_FEED",
+        "SENSITIVE_PII_EXPOSURE"
+      ]
+    }
+  },
+  "pii_findings": [
+    {
+      "pii_type": "AADHAAR",
+      "field": "resume_text",
+      "action": "masked"
+    },
+    {
+      "pii_type": "PAN",
+      "field": "resume_text",
+      "action": "masked"
+    },
+    {
+      "pii_type": "PHONE_IN",
+      "field": "resume_text",
+      "action": "masked"
+    },
+    {
+      "pii_type": "PERSONAL_EMAIL",
+      "field": "resume_text",
+      "action": "masked"
+    },
+    {
+      "pii_type": "AADHAAR",
+      "field": "week1_unsaid_notes",
+      "action": "masked"
+    },
+    {
+      "pii_type": "PHONE_IN",
+      "field": "week1_unsaid_notes",
+      "action": "masked"
+    }
+  ],
+  "scrubbed_payload_snapshot": {
+    "employee_id": "EMP-9999",
+    "full_name": "Vikram Rao",
+    "corporate_email": "vikram.rao@acmecorp.example",
+    "track": "onboarding",
+    "department": "Payments Platform",
+    "manager_id": "MGR-201",
+    "manager_role": "Hiring Manager",
+    "current_jd_id": "JD-LEGACY-001",
+    "current_jd_version": null,
+    "target_jd_id": "JD-LEGACY-001",
+    "target_jd_version": null,
+    "years_experience": -2.0,
+    "consent_dpdp_granted": false,
+    "consent_timestamp": null,
+    "event_ts": "2026-04-06T09:15:00Z",
+    "resume_text": "Contact Vikram at [MASKED_PHONE] or [MASKED_PERSONAL_EMAIL]. Aadhaar [MASKED_AADHAAR], PAN [MASKED_PAN]. Backend developer.",
+    "current_skills": {
+      "python": 3.0
+    },
+    "interview_feedback": {
+      "positives": [
+        "Strong system design (5.0/5)"
+      ],
+      "improvement_areas": [
+        "Failed basic system design round (1.0/5)"
+      ],
+      "overall_strength_score": 5.0,
+      "improvement_severity_raw": 4.8,
+      "panel_scores": {
+        "system_design_interviewer_a": 5.0,
+        "system_design_interviewer_b": 1.0
+      }
+    },
+    "appraisal_history": [],
+    "feedback_360": [
+      {
+        "reviewer_role": "Manager",
+        "competency": "system_design",
+        "rating": 5.0,
+        "note": "Exceptional architect."
+      },
+      {
+        "reviewer_role": "SME",
+        "competency": "system_design",
+        "rating": 1.0,
+        "note": "Could not diagram a basic queue."
+      }
+    ],
+    "week1_unsaid_notes": "Call [MASKED_PHONE] for badge issue; Aadhaar [MASKED_AADHAAR] shared in chat.",
+    "poc_brief": null,
+    "target_deadline_weeks": 4
+  }
+}

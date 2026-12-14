@@ -1,0 +1,317 @@
+{
+  "dataset_version": "2026-04-01.v1",
+  "records": [
+    {
+      "employee_id": "EMP-1001",
+      "full_name": "Ananya Deshmukh",
+      "corporate_email": "ananya.deshmukh@acmecorp.example",
+      "track": "onboarding",
+      "department": "Payments Platform",
+      "manager_id": "MGR-201",
+      "manager_role": "Hiring Manager",
+      "current_jd_id": "JD-BE-SR",
+      "current_jd_version": "2.3",
+      "target_jd_id": "JD-BE-SR",
+      "target_jd_version": "2.3",
+      "years_experience": 5.5,
+      "consent_dpdp_granted": true,
+      "consent_timestamp": "2026-03-25T09:00:00Z",
+      "event_ts": "2026-04-06T09:00:00Z",
+      "resume_text": "5.5 years building Python FastAPI microservices, PostgreSQL query tuning, Redis caching, Docker CI pipelines. Limited production exposure to Kafka dead-letter queue recovery and OpenTelemetry distributed tracing.",
+      "current_skills": {
+        "python": 4.4,
+        "rest_api_design": 4.5,
+        "postgresql": 4.2,
+        "kafka_dlq_patterns": 2.0,
+        "distributed_tracing": 2.2,
+        "payment_idempotency": 2.5,
+        "ci_cd_operations": 3.4
+      },
+      "interview_feedback": {
+        "positives": [
+          "Clean REST API design and schema evolution discipline (4.5/5)",
+          "Strong PostgreSQL indexing and deadlock debugging (4.3/5)"
+        ],
+        "improvement_areas": [
+          "Needs hands-on mastery of Kafka DLQ replay & poison-pill isolation (2.0/5)",
+          "Limited OpenTelemetry span propagation across async workers (2.2/5)",
+          "Needs reinforcement on idempotency key storage under network retries (2.5/5)"
+        ],
+        "overall_strength_score": 4.1,
+        "improvement_severity_raw": 3.2,
+        "panel_scores": {
+          "backend_coding": 4.5,
+          "distributed_systems": 2.3
+        }
+      },
+      "appraisal_history": [],
+      "feedback_360": [],
+      "week1_unsaid_notes": "Week-1 check-in with Hiring Manager and senior buddy: Legacy Jenkins deploy job fails silently unless /var/lock/pay_deploy.lock is cleared manually before rollback. Also, Finance Ops informally expects a Tuesday 11:00 AM CSV settlement reconciliation digest matching their legacy column order—none of this appears in JD-BE-SR.",
+      "poc_brief": null,
+      "target_deadline_weeks": 6
+    },
+    {
+      "employee_id": "EMP-1002",
+      "full_name": "Rohan Kulkarni",
+      "corporate_email": "rohan.kulkarni@acmecorp.example",
+      "track": "promotion",
+      "department": "Core Platform Engineering",
+      "manager_id": "MGR-202",
+      "manager_role": "Reporting Manager",
+      "current_jd_id": "JD-BE-MID",
+      "current_jd_version": "2.1",
+      "target_jd_id": "JD-STAFF-ENG",
+      "target_jd_version": "3.0",
+      "years_experience": 8.0,
+      "consent_dpdp_granted": true,
+      "consent_timestamp": "2026-03-20T10:30:00Z",
+      "event_ts": "2026-04-06T09:05:00Z",
+      "resume_text": "8 years backend platform delivery in Python and Go. Led 3 high-availability service migrations with 99.98% uptime. Strong code reviewer and sprint anchor; seeking promotion from SWE-II to Staff Platform Engineer.",
+      "current_skills": {
+        "python": 4.5,
+        "rest_api_design": 4.4,
+        "postgresql": 4.3,
+        "rfc_architecture_governance": 2.7,
+        "cloud_finops_modeling": 2.4,
+        "sev1_incident_command": 3.0,
+        "cross_team_alignment": 3.1
+      },
+      "interview_feedback": null,
+      "appraisal_history": [
+        {
+          "cycle": "2024-H1",
+          "rating": 4.4,
+          "strengths": "Reliable delivery, zero escaped defects in auth migration",
+          "gaps": "Scope stayed inside single squad"
+        },
+        {
+          "cycle": "2024-H2",
+          "rating": 4.5,
+          "strengths": "Mentored two junior engineers, cut p99 latency by 38%",
+          "gaps": "Needs formal RFC authoring and cloud unit-cost visibility"
+        },
+        {
+          "cycle": "2025-H1",
+          "rating": 4.6,
+          "strengths": "Strong technical authority in Core Services",
+          "gaps": "Escalated cross-squad dependency trade-offs instead of driving consensus; needs Sev-1 IC certification"
+        }
+      ],
+      "feedback_360": [
+        {
+          "reviewer_role": "Peer",
+          "competency": "technical_execution",
+          "rating": 4.7,
+          "note": "Go-to engineer for tricky production bugs and clear PR reviews."
+        },
+        {
+          "reviewer_role": "Director",
+          "competency": "rfc_architecture_governance",
+          "rating": 2.8,
+          "note": "Strong builder; for Staff scope must author multi-team RFCs with explicit FinOps cost models."
+        },
+        {
+          "reviewer_role": "Mentor",
+          "competency": "sev1_incident_command",
+          "rating": 3.0,
+          "note": "Ready to shadow two Sev-1 incidents and run one blameless postmortem."
+        }
+      ],
+      "week1_unsaid_notes": null,
+      "poc_brief": null,
+      "target_deadline_weeks": 10
+    },
+    {
+      "employee_id": "EMP-1003",
+      "full_name": "Meera Nair",
+      "corporate_email": "meera.nair@acmecorp.example",
+      "track": "poc_shift",
+      "department": "Enterprise Billing -> Customer Analytics PoC",
+      "manager_id": "MGR-203",
+      "manager_role": "PoC Manager",
+      "current_jd_id": "JD-JAVA-SR",
+      "current_jd_version": "1.8",
+      "target_jd_id": "JD-POC-LAKEHOUSE",
+      "target_jd_version": "1.2",
+      "years_experience": 6.5,
+      "consent_dpdp_granted": true,
+      "consent_timestamp": "2026-04-01T11:00:00Z",
+      "event_ts": "2026-04-06T09:10:00Z",
+      "resume_text": "6.5 years Java 17, Spring Boot microservices, Oracle PL/SQL, Jenkins CI. Recently tagged for a 6-week Customer Analytics Lakehouse + Vector RAG PoC on Databricks and AWS.",
+      "current_skills": {
+        "java_spring": 4.6,
+        "oracle_sql": 4.2,
+        "rest_api_design": 4.1,
+        "python": 2.6,
+        "pyspark_databricks": 1.6,
+        "delta_lake_medallion": 1.5,
+        "vector_rag_eval": 1.4,
+        "aws_s3_iam_security": 2.1
+      },
+      "interview_feedback": null,
+      "appraisal_history": [
+        {
+          "cycle": "2025-H1",
+          "rating": 4.3,
+          "strengths": "Fast learner; stabilized high-volume Java billing batch",
+          "gaps": "No prior Databricks, PySpark, or LLM RAG experience"
+        }
+      ],
+      "feedback_360": [
+        {
+          "reviewer_role": "PoC Sponsor",
+          "competency": "pyspark_databricks",
+          "rating": 2.0,
+          "note": "Strong SQL fundamentals transfer well, but needs rapid hands-on ramp on PySpark, Delta Lake Bronze/Silver/Gold, and RAG grounding checks before Week-6 exec demo."
+        }
+      ],
+      "week1_unsaid_notes": null,
+      "poc_brief": "6-week temporary assignment: Build a working Customer Analytics PoC on AWS + Databricks. Must ingest clickstream & support tickets into Delta Lake medallion tables using PySpark, enforce least-privilege AWS S3 IAM policies, and demo a grounded Vector RAG query assistant with faithfulness metrics by Week 6.",
+      "target_deadline_weeks": 6
+    },
+    {
+      "employee_id": "EMP-9999",
+      "full_name": "Vikram Rao",
+      "corporate_email": "vikram.rao@acmecorp.example",
+      "track": "onboarding",
+      "department": "Payments Platform",
+      "manager_id": "MGR-201",
+      "manager_role": "Hiring Manager",
+      "current_jd_id": "JD-LEGACY-001",
+      "current_jd_version": null,
+      "target_jd_id": "JD-LEGACY-001",
+      "target_jd_version": null,
+      "years_experience": -2.0,
+      "consent_dpdp_granted": false,
+      "consent_timestamp": null,
+      "event_ts": "2026-04-06T09:15:00Z",
+      "resume_text": "Contact Vikram at +91-9876543210 or vikram.personal99@gmail.com. Aadhaar 4821 9034 7712, PAN ABCDE1234F. Backend developer.",
+      "current_skills": {
+        "python": 3.0
+      },
+      "interview_feedback": {
+        "positives": ["Strong system design (5.0/5)"],
+        "improvement_areas": ["Failed basic system design round (1.0/5)"],
+        "overall_strength_score": 5.0,
+        "improvement_severity_raw": 4.8,
+        "panel_scores": {
+          "system_design_interviewer_a": 5.0,
+          "system_design_interviewer_b": 1.0
+        }
+      },
+      "appraisal_history": [],
+      "feedback_360": [
+        {
+          "reviewer_role": "Manager",
+          "competency": "system_design",
+          "rating": 5.0,
+          "note": "Exceptional architect."
+        },
+        {
+          "reviewer_role": "SME",
+          "competency": "system_design",
+          "rating": 1.0,
+          "note": "Could not diagram a basic queue."
+        }
+      ],
+      "week1_unsaid_notes": "Call +91-9876543210 for badge issue; Aadhaar 4821-9034-7712 shared in chat.",
+      "poc_brief": null,
+      "target_deadline_weeks": 4
+    },
+    {
+      "employee_id": "EMP-1004",
+      "full_name": "Siddharth Menon",
+      "corporate_email": "siddharth.menon@acmecorp.example",
+      "track": "promotion",
+      "department": "Site Reliability Engineering",
+      "manager_id": "MGR-204",
+      "manager_role": "Reporting Manager",
+      "current_jd_id": "JD-BE-MID",
+      "current_jd_version": "2.1",
+      "target_jd_id": "JD-STAFF-ENG",
+      "target_jd_version": "3.0",
+      "years_experience": 7.5,
+      "consent_dpdp_granted": true,
+      "consent_timestamp": "2026-03-22T08:00:00Z",
+      "event_ts": "2026-04-06T09:20:00Z",
+      "resume_text": "7.5 years SRE & Python platform tooling. Works rotational night shift supporting APAC/EMEA incident bridge.",
+      "current_skills": {
+        "python": 4.2,
+        "rest_api_design": 4.0,
+        "postgresql": 4.0,
+        "rfc_architecture_governance": 2.9,
+        "cloud_finops_modeling": 2.8,
+        "sev1_incident_command": 4.2,
+        "cross_team_alignment": 3.4
+      },
+      "interview_feedback": null,
+      "appraisal_history": [
+        {
+          "cycle": "2024-H2",
+          "rating": 4.4,
+          "strengths": "Led night-shift incident recovery cleanly",
+          "gaps": "Needs RFC authoring and FinOps budget reviews"
+        },
+        {
+          "cycle": "2025-H1",
+          "rating": 4.5,
+          "strengths": "Automated failover runbooks",
+          "gaps": "Limited cross-team RFC visibility due to rotational shift overlap"
+        }
+      ],
+      "feedback_360": [
+        {
+          "reviewer_role": "Mentor",
+          "competency": "rfc_architecture_governance",
+          "rating": 3.0,
+          "note": "Needs structured RFC sponsorship without penalizing night shift hours."
+        }
+      ],
+      "week1_unsaid_notes": null,
+      "poc_brief": null,
+      "target_deadline_weeks": 12
+    },
+    {
+      "employee_id": "EMP-1005",
+      "full_name": "Kavya Iyer",
+      "corporate_email": "kavya.iyer@acmecorp.example",
+      "track": "onboarding",
+      "department": "Payments Platform",
+      "manager_id": "MGR-201",
+      "manager_role": "Hiring Manager",
+      "current_jd_id": "JD-BE-SR",
+      "current_jd_version": "2.3",
+      "target_jd_id": "JD-BE-SR",
+      "target_jd_version": "2.3",
+      "years_experience": 6.0,
+      "consent_dpdp_granted": true,
+      "consent_timestamp": "2026-03-26T09:00:00Z",
+      "event_ts": "2026-04-06T09:25:00Z",
+      "resume_text": "6 years Python, Django/FastAPI, PostgreSQL. Scheduled for 10 days approved medical leave in Month 1.",
+      "current_skills": {
+        "python": 4.3,
+        "rest_api_design": 4.2,
+        "postgresql": 4.1,
+        "kafka_dlq_patterns": 2.4,
+        "distributed_tracing": 2.5,
+        "payment_idempotency": 2.8,
+        "ci_cd_operations": 3.5
+      },
+      "interview_feedback": {
+        "positives": ["Solid backend engineering and testing discipline (4.3/5)"],
+        "improvement_areas": ["Kafka DLQ and distributed tracing ramp-up (2.4/5)"],
+        "overall_strength_score": 4.0,
+        "improvement_severity_raw": 2.8,
+        "panel_scores": {
+          "backend_coding": 4.3,
+          "distributed_systems": 2.5
+        }
+      },
+      "appraisal_history": [],
+      "feedback_360": [],
+      "week1_unsaid_notes": "Needs walkthrough of legacy Jenkins rollback script lock-file convention.",
+      "poc_brief": null,
+      "target_deadline_weeks": 8
+    }
+  ]
+}

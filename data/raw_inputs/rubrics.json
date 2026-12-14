@@ -1,0 +1,378 @@
+{
+  "rubric_catalogue_version": "2026.1",
+  "rubrics": {
+    "RUB-KAFKA-101": {
+      "rubric_id": "RUB-KAFKA-101",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-KAFKA-101",
+      "practical_task": "Diagnose poison-pill message in production Kafka topic, construct DLQ recovery script, and replay corrected payload to target partition.",
+      "pass_threshold_pct": 75,
+      "reviewer_role": "SME Assessor",
+      "scoring_dimensions": [
+        {
+          "dimension": "DLQ Diagnosis & Root Cause",
+          "weight_pct": 40,
+          "pass_criteria": "Correctly identify poison-pill message headers, error logs, and partition offset; trace failure reason in application code."
+        },
+        {
+          "dimension": "Recovery Script Quality",
+          "weight_pct": 35,
+          "pass_criteria": "Write idempotent replay script with error handling, schema validation, and transaction semantics verification."
+        },
+        {
+          "dimension": "Production Safety",
+          "weight_pct": 25,
+          "pass_criteria": "Validate replay against staging environment; document rollback procedure; ensure offset tracking and monitoring setup."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-KAFKA-201": {
+      "rubric_id": "RUB-KAFKA-201",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-KAFKA-201",
+      "practical_task": "Design idempotent payment settlement system with Kafka exactly-once semantics; implement duplicate detection using idempotency keys; validate settlement correctness across network retries.",
+      "pass_threshold_pct": 80,
+      "reviewer_role": "Hiring Manager",
+      "scoring_dimensions": [
+        {
+          "dimension": "Idempotency Design",
+          "weight_pct": 45,
+          "pass_criteria": "Implement idempotency key generation, storage, and lookup; handle duplicate transactions; explain exactly-once processing guarantees."
+        },
+        {
+          "dimension": "Settlement Correctness",
+          "weight_pct": 35,
+          "pass_criteria": "Validate deduplication against finance ledger; trace settlement amount flow; reconcile with Finance Ops CSV digest."
+        },
+        {
+          "dimension": "Edge Case Handling",
+          "weight_pct": 20,
+          "pass_criteria": "Cover partial failures, network jitter, and idempotency key collision scenarios; document compensating transactions."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-OTEL-101": {
+      "rubric_id": "RUB-OTEL-101",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-OTEL-101",
+      "practical_task": "Instrument three-service call chain (API → Payment Service → Settlement) with OpenTelemetry; correlate traces across service boundaries; identify latency bottleneck using span attributes.",
+      "pass_threshold_pct": 75,
+      "reviewer_role": "SME Assessor",
+      "scoring_dimensions": [
+        {
+          "dimension": "Instrumentation Coverage",
+          "weight_pct": 40,
+          "pass_criteria": "Add tracer providers, span processors, and exporters; instrument HTTP/gRPC calls; include custom attributes for business context."
+        },
+        {
+          "dimension": "Trace Correlation",
+          "weight_pct": 35,
+          "pass_criteria": "Propagate trace context across service boundaries; validate W3C trace parent headers; link spans in collector."
+        },
+        {
+          "dimension": "Analysis & Bottleneck ID",
+          "weight_pct": 25,
+          "pass_criteria": "Query trace data; identify slowest span; propose optimization (caching, parallelization, or timeout adjustment)."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-OPS-UNSAID-101": {
+      "rubric_id": "RUB-OPS-UNSAID-101",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-OPS-UNSAID-101",
+      "practical_task": "Execute legacy Jenkins rollback job, recover from /var/lock/pay_deploy.lock collision, and reconcile settlement digits against Tuesday 11:00 AM Finance Ops CSV using correct column order.",
+      "pass_threshold_pct": 75,
+      "reviewer_role": "Reporting Manager",
+      "scoring_dimensions": [
+        {
+          "dimension": "Jenkins Lock File Recovery",
+          "weight_pct": 40,
+          "pass_criteria": "Diagnose lock file stale state; execute manual unlock procedure; validate job re-entrancy; document recovery steps."
+        },
+        {
+          "dimension": "Finance Ops Reconciliation",
+          "weight_pct": 35,
+          "pass_criteria": "Parse Tuesday CSV digest (txn_id, utr_ref, settlement_amt_inr, status); match rows to Kafka settlement events; flag reconciliation mismatches."
+        },
+        {
+          "dimension": "Operational Documentation",
+          "weight_pct": 25,
+          "pass_criteria": "Create runbook with screenshots; test recovery procedure on UAT; update team wiki with timing assumptions and manual review checklist."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-RFC-101": {
+      "rubric_id": "RUB-RFC-101",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-RFC-101",
+      "practical_task": "Author architecture RFC for medallion lakehouse; collect cross-team feedback (data, analytics, ML); incorporate reviewer concerns; reach consensus on data governance model.",
+      "pass_threshold_pct": 80,
+      "reviewer_role": "Principal Architect",
+      "scoring_dimensions": [
+        {
+          "dimension": "RFC Structure & Clarity",
+          "weight_pct": 35,
+          "pass_criteria": "Include problem statement, proposed solution with alternatives, trade-off analysis, and rollout plan; use diagrams for complex dependencies."
+        },
+        {
+          "dimension": "Stakeholder Alignment",
+          "weight_pct": 40,
+          "pass_criteria": "Collect written feedback from SMEs; address concerns in revision; demonstrate consensus among reviewers; update decision rationale."
+        },
+        {
+          "dimension": "Governance & Maintenance",
+          "weight_pct": 25,
+          "pass_criteria": "Define review cadence, deprecation policy, and evolution framework; assign owner; link to execution roadmap."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-FINOPS-201": {
+      "rubric_id": "RUB-FINOPS-201",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-FINOPS-201",
+      "practical_task": "Build cost model for Bronze-Silver-Gold medallion with AWS S3 egress, Databricks compute, and RI amortization; forecast annual FinOps KPIs; propose cost optimization.",
+      "pass_threshold_pct": 80,
+      "reviewer_role": "Reporting Manager",
+      "scoring_dimensions": [
+        {
+          "dimension": "Cost Modeling Accuracy",
+          "weight_pct": 45,
+          "pass_criteria": "Calculate S3 storage, data transfer, and compute hourly costs; apply volume discounts and RI rates; validate against historical invoices."
+        },
+        {
+          "dimension": "Chargeback & Attribution",
+          "weight_pct": 30,
+          "pass_criteria": "Design cost allocation tags; map costs to business units; demonstrate chargeback fairness using medallion layer split."
+        },
+        {
+          "dimension": "Optimization Recommendations",
+          "weight_pct": 25,
+          "pass_criteria": "Identify cost-saving opportunities (S3 tiering, compute right-sizing, reserved capacity); estimate ROI and payback period."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-INC-101": {
+      "rubric_id": "RUB-INC-101",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-INC-101",
+      "practical_task": "Lead simulated payment gateway SEV1 (full outage, 2-hour duration); execute war room communication, runbook procedures, and blameless post-mortem facilitation.",
+      "pass_threshold_pct": 80,
+      "reviewer_role": "Hiring Manager",
+      "scoring_dimensions": [
+        {
+          "dimension": "War Room Leadership",
+          "weight_pct": 40,
+          "pass_criteria": "Establish incident command hierarchy; delegate responsibilities; maintain clear timeline and status updates; coordinate across teams."
+        },
+        {
+          "dimension": "Runbook Execution & Troubleshooting",
+          "weight_pct": 35,
+          "pass_criteria": "Execute incident response playbook; validate rollback procedures; collect logs and traces; identify root cause accurately."
+        },
+        {
+          "dimension": "Post-Mortem & Follow-Up",
+          "weight_pct": 25,
+          "pass_criteria": "Facilitate blameless root-cause analysis; prioritize action items; assign owners; schedule verification; communicate findings to org."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-ALIGN-201": {
+      "rubric_id": "RUB-ALIGN-201",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-ALIGN-201",
+      "practical_task": "Coordinate PoC kickoff meeting between Data Platform and Analytics; document Delta Bronze-Silver-Gold expectations; schedule demo milestones; resolve cross-team dependency blockers.",
+      "pass_threshold_pct": 75,
+      "reviewer_role": "PoC Manager",
+      "scoring_dimensions": [
+        {
+          "dimension": "Stakeholder Engagement",
+          "weight_pct": 35,
+          "pass_criteria": "Invite correct attendees; set clear agenda; facilitate discussion on data freshness, schema versioning, and SLAs."
+        },
+        {
+          "dimension": "Expectation Documentation",
+          "weight_pct": 40,
+          "pass_criteria": "Capture Bronze-Silver-Gold layer definitions; document AWS IAM boundary assumptions; record interim demo criteria (Week 6 RAG groundedness >=85%)."
+        },
+        {
+          "dimension": "Dependency Management",
+          "weight_pct": 25,
+          "pass_criteria": "Identify blocking dependencies (compute allocation, S3 bucket policy approval); create JIRA tickets; assign owners with delivery dates."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-PY-101": {
+      "rubric_id": "RUB-PY-101",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-PY-101",
+      "practical_task": "Build data transformation script: read CSV, apply type hints, filter rows with lambda, group by key using pandas, write Parquet with schema validation.",
+      "pass_threshold_pct": 75,
+      "reviewer_role": "SME Assessor",
+      "scoring_dimensions": [
+        {
+          "dimension": "Python Syntax & Semantics",
+          "weight_pct": 35,
+          "pass_criteria": "Correct use of f-strings, comprehensions, exception handling, and type hints (PEP 484); no linting errors."
+        },
+        {
+          "dimension": "Pandas DataFrame Operations",
+          "weight_pct": 40,
+          "pass_criteria": "Load CSV; apply transformations (filter, groupby, agg); handle missing values; validate output schema; write Parquet correctly."
+        },
+        {
+          "dimension": "Code Quality",
+          "weight_pct": 25,
+          "pass_criteria": "Include docstrings; use meaningful variable names; profile performance; demonstrate debugging with pdb."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-AWS-101": {
+      "rubric_id": "RUB-AWS-101",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-AWS-101",
+      "practical_task": "Design S3 bucket policy and IAM role boundary for Data Platform team; demonstrate least-privilege cross-account access; validate audit logs capture all access.",
+      "pass_threshold_pct": 80,
+      "reviewer_role": "SME Assessor",
+      "scoring_dimensions": [
+        {
+          "dimension": "IAM Policy Design",
+          "weight_pct": 45,
+          "pass_criteria": "Create least-privilege policy (GetObject, PutObject specific paths only); define role boundary; use principal restrictions and conditions."
+        },
+        {
+          "dimension": "Cross-Account Access",
+          "weight_pct": 30,
+          "pass_criteria": "Set up assume role trust; validate session tokens; test access from external account; verify resource-based policy alignment."
+        },
+        {
+          "dimension": "Audit & Compliance",
+          "weight_pct": 25,
+          "pass_criteria": "Enable CloudTrail and S3 access logging; validate audit events; demonstrate compliance with security baseline (no wildcard permissions)."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-SPARK-101": {
+      "rubric_id": "RUB-SPARK-101",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-SPARK-101",
+      "practical_task": "Build PySpark job on Databricks: read partitioned S3 Parquet, apply RDD and DataFrame transformations, optimize shuffle using broadcast joins, write medallion Silver layer.",
+      "pass_threshold_pct": 80,
+      "reviewer_role": "SME Assessor",
+      "scoring_dimensions": [
+        {
+          "dimension": "PySpark DataFrame & RDD Mastery",
+          "weight_pct": 40,
+          "pass_criteria": "Correct use of transformations (map, filter, groupByKey, join); avoid unnecessary shuffles; explain wide vs narrow dependencies."
+        },
+        {
+          "dimension": "Databricks Environment",
+          "weight_pct": 35,
+          "pass_criteria": "Deploy to Databricks cluster; use Delta format for writes; configure partitioning; monitor Spark UI for task distribution and GC."
+        },
+        {
+          "dimension": "Query Optimization",
+          "weight_pct": 25,
+          "pass_criteria": "Use broadcast join for small dimension tables; Z-order medallion Silver columns; validate query plan in Spark UI; measure wall-clock time."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-DELTA-201": {
+      "rubric_id": "RUB-DELTA-201",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-DELTA-201",
+      "practical_task": "Design medallion data model: Bronze (raw CDC ingestion), Silver (deduplicated, type-converted), Gold (aggregated metrics); implement schema evolution and time-travel queries; validate ACID compliance.",
+      "pass_threshold_pct": 80,
+      "reviewer_role": "Principal Architect",
+      "scoring_dimensions": [
+        {
+          "dimension": "Medallion Architecture Design",
+          "weight_pct": 40,
+          "pass_criteria": "Define Bronze schema (raw columns, ingestion timestamp); Silver transformations (deduplication, type casting, surrogate keys); Gold aggregations (daily metrics)."
+        },
+        {
+          "dimension": "Delta Lake Advanced Features",
+          "weight_pct": 35,
+          "pass_criteria": "Implement schema evolution (ADD COLUMN); demonstrate ACID multi-writer access; validate time-travel queries for auditing; use Z-order clustering."
+        },
+        {
+          "dimension": "Governance & Quality Gates",
+          "weight_pct": 25,
+          "pass_criteria": "Define table expectations (row counts, schema drift); implement data quality checks; document retention policies; set up table ACLs."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-RAG-301": {
+      "rubric_id": "RUB-RAG-301",
+      "version": "2.0",
+      "status": "active",
+      "module_id": "MOD-RAG-301",
+      "practical_task": "Build RAG evaluation system: embed 100 customer support docs into vector index; retrieve top-k relevant docs for 10 test queries; measure groundedness >=85% citation accuracy; demo readiness for executive presentation.",
+      "pass_threshold_pct": 80,
+      "reviewer_role": "PoC Manager",
+      "scoring_dimensions": [
+        {
+          "dimension": "Vector Embedding & Retrieval",
+          "weight_pct": 35,
+          "pass_criteria": "Select appropriate embedding model (e.g., all-MiniLM-L6-v2); build vector index; implement BM25 + semantic hybrid search; validate retrieval quality."
+        },
+        {
+          "dimension": "Groundedness Evaluation",
+          "weight_pct": 40,
+          "pass_criteria": "Measure citation accuracy (>=85% threshold); implement groundedness metric (BLEU/ROUGE on citations); validate against Gold-label doc references."
+        },
+        {
+          "dimension": "Demo Readiness & Ops",
+          "weight_pct": 25,
+          "pass_criteria": "Create polished UI demo; document latency SLA (p95 <500ms); prepare failure modes for executive Q&A; validate data freshness and hot-restart."
+        }
+      ],
+      "human_signoff_required": true
+    },
+    "RUB-OLD-001": {
+      "rubric_id": "RUB-OLD-001",
+      "version": "0.9",
+      "status": "deprecated",
+      "module_id": "MOD-DEPRECATED",
+      "practical_task": "Legacy rubric for outdated module — do not use.",
+      "pass_threshold_pct": 70,
+      "reviewer_role": "SME Assessor",
+      "scoring_dimensions": [
+        {
+          "dimension": "Dimension A",
+          "weight_pct": 50,
+          "pass_criteria": "Deprecated criterion."
+        },
+        {
+          "dimension": "Dimension B",
+          "weight_pct": 50,
+          "pass_criteria": "Deprecated criterion."
+        }
+      ],
+      "human_signoff_required": false
+    }
+  }
+}

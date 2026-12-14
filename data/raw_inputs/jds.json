@@ -1,0 +1,101 @@
+{
+  "registry_version": "2026.1",
+  "active_jds": {
+    "JD-BE-SR": {
+      "jd_id": "JD-BE-SR",
+      "version": "2.3",
+      "status": "active",
+      "title": "Senior Backend Engineer — Payments Platform",
+      "level": "L5",
+      "effective_date": "2026-01-15",
+      "required_skills": {
+        "python": 4.0,
+        "rest_api_design": 4.0,
+        "postgresql": 4.0,
+        "kafka_dlq_patterns": 3.5,
+        "distributed_tracing": 3.5,
+        "payment_idempotency": 4.0,
+        "ci_cd_operations": 3.5
+      },
+      "summary": "Designs resilient high-throughput payment APIs, operates Kafka event pipelines with dead-letter recovery, instruments OpenTelemetry traces, and upholds idempotency and audit controls."
+    },
+    "JD-BE-MID": {
+      "jd_id": "JD-BE-MID",
+      "version": "2.1",
+      "status": "active",
+      "title": "Software Engineer II — Core Services",
+      "level": "L4",
+      "effective_date": "2025-07-01",
+      "required_skills": {
+        "python": 3.5,
+        "rest_api_design": 3.5,
+        "postgresql": 3.5,
+        "distributed_tracing": 3.0,
+        "ci_cd_operations": 3.0
+      },
+      "summary": "Implements and maintains backend microservices, participates in on-call rotation, and delivers sprint features within a single squad."
+    },
+    "JD-STAFF-ENG": {
+      "jd_id": "JD-STAFF-ENG",
+      "version": "3.0",
+      "status": "active",
+      "title": "Staff Platform Engineer",
+      "level": "L6",
+      "effective_date": "2026-02-01",
+      "required_skills": {
+        "python": 4.0,
+        "rest_api_design": 4.5,
+        "postgresql": 4.0,
+        "rfc_architecture_governance": 4.5,
+        "cloud_finops_modeling": 4.0,
+        "sev1_incident_command": 4.0,
+        "cross_team_alignment": 4.5
+      },
+      "summary": "Leads multi-team architecture RFCs, establishes platform reliability and Sev-1 incident command standards, and drives cloud cost optimization across squads."
+    },
+    "JD-JAVA-SR": {
+      "jd_id": "JD-JAVA-SR",
+      "version": "1.8",
+      "status": "active",
+      "title": "Senior Java Engineer — Enterprise Billing",
+      "level": "L5",
+      "effective_date": "2025-09-01",
+      "required_skills": {
+        "java_spring": 4.5,
+        "oracle_sql": 4.0,
+        "rest_api_design": 4.0,
+        "ci_cd_operations": 3.5
+      },
+      "summary": "Builds and optimizes Java Spring Boot billing services backed by Oracle relational stores."
+    },
+    "JD-POC-LAKEHOUSE": {
+      "jd_id": "JD-POC-LAKEHOUSE",
+      "version": "1.2",
+      "status": "active",
+      "title": "PoC Engineer — Customer Analytics Lakehouse & RAG",
+      "level": "L5-POC",
+      "effective_date": "2026-03-01",
+      "required_skills": {
+        "pyspark_databricks": 3.8,
+        "delta_lake_medallion": 3.5,
+        "vector_rag_eval": 3.5,
+        "aws_s3_iam_security": 3.5,
+        "python": 3.5
+      },
+      "summary": "Delivers a 6-week executive Proof of Concept ingesting customer telemetry into Databricks Delta Lake with a governed Vector RAG Q&A layer on AWS."
+    },
+    "JD-LEGACY-001": {
+      "jd_id": "JD-LEGACY-001",
+      "version": "1.0",
+      "status": "deprecated",
+      "superseded_by": "JD-BE-SR",
+      "title": "Legacy Backend Developer (Retired)",
+      "level": "L4",
+      "effective_date": "2022-01-01",
+      "required_skills": {
+        "python": 3.0
+      },
+      "summary": "Deprecated legacy JD superseded by JD-BE-SR v2.3."
+    }
+  }
+}

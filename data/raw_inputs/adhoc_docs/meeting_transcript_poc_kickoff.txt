@@ -1,0 +1,32 @@
+====================================================================
+MEETING TRANSCRIPT: Customer Analytics PoC Kickoff
+====================================================================
+DOC-ID: DOC-MTG-002
+LINKED-JD: JD-POC-LAKEHOUSE
+LINKED-EMPLOYEE: EMP-1003
+AUTHOR-ROLE: PoC Manager
+CREATED-DATE: 2026-04-04
+PARTICIPANTS: PoC Manager, Data Platform Architect, Meera Nair (Transitioning PoC Engineer)
+====================================================================
+
+MEERA NAIR (PoC Engineer): "Thank you for hosting this. We want to validate Databricks Unity Catalog as our governance layer. Can you walk us through your approach?"
+
+DATA PLATFORM ARCHITECT (DPA): "Absolutely. We're deploying Unity Catalog with cross-workspace access control. Each business unit gets its own namespace and data share policy. This ensures compliance auditing and prevents accidental data exposure across product teams."
+
+MEERA: "What about data organization? We're concerned about data staleness impacting analytics."
+
+DPA: "We're using Delta Lake medallion architecture: Bronze layer ingests raw customer event streams hourly, Silver layer deduplicates and applies business transformations (4-hour SLA), and Gold layer publishes pre-aggregated metrics for executive dashboards (8-hour SLA). This ensures consistent data freshness."
+
+PoC MANAGER: "On AWS integration, we're implementing S3 IAM least-privilege role boundaries. Data Platform assumes a narrow role (s3:GetObject, s3:PutObject on /data/bronze/* only). No wildcard permissions, all actions logged to CloudTrail."
+
+MEERA: "Excellent. What about the executive demo in Week 6?"
+
+DPA: "The interim milestone demo will showcase the RAG (Retrieval-Augmented Generation) system querying historical customer support docs. The groundedness threshold for acceptance is >=85% citation accuracy—meaning every inference must cite supporting source documents with verified accuracy."
+
+PoC MANAGER: "We'll validate this using a Gold-label test set of 50 customer queries and expected citations. If we hit >=85%, we'll green-light Phase 2 analytics workloads."
+
+MEERA: "Perfect. Let's schedule weekly standups starting next week. DPA, can you share the detailed architecture diagram and Unity Catalog permission matrix?"
+
+DPA: "Will do—sending those today. Also scheduling Week 2 deep-dive on Delta table schema evolution and Week 4 AWS IAM certification lab."
+
+PoC MANAGER: "Noted. Next meeting: 2026-04-13, 10:00 AM IST. Looking forward to the PoC success."
